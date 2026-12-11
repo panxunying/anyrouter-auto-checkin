@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter और मल्टी-साइट ऑटो चेक-इन"
+  },
+  "extDescription": {
+    "message": "ब्राउज़र के लॉग-इन सत्र का उपयोग करके AnyRouter, OmniAi, Xingchi API, ChatflowsAI और AgentRouter पर दैनिक ऑटो चेक-इन, स्टार्टअप कैच-अप और कोटा सत्यापन करता है।"
+  },
+  "actionTitle": {
+    "message": "AnyRouter और मल्टी-साइट ऑटो चेक-इन"
+  }
+}

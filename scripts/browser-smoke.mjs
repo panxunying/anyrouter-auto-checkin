@@ -110,6 +110,7 @@ try {
   await worker.evaluate(async key => {
     const value = (await chrome.storage.local.get(key))[key];
     value.settings.enabled = false;
+    value.settings.locale = "zh-CN";
     value.completed = {};
     value.account = null;
     value.lastResult = null;
@@ -121,7 +122,7 @@ try {
   }, STORAGE_KEY);
   await popup.reload();
   await waitUntil(() => popup.locator("#check-now").isEnabled());
-  assert.equal(await popup.locator("#status-title").textContent(), "自动签到已暂停");
+  assert.equal(await popup.locator("#status-title").textContent(), "AnyRouter 自动签到已暂停");
   quota = 500_000;
   checkedInServer = false;
   signInRequests = 0;
@@ -244,10 +245,14 @@ try {
   assert.equal(signInRequests, beforeAlreadyOnWeb);
 
   const widths = [320, 380, 768, 1024, 1440];
-  for (const width of widths) {
-    await popup.setViewportSize({ width, height: 900 });
-    const layout = await popup.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
-    assert.ok(layout.scroll <= layout.viewport, `Horizontal overflow at ${width}px`);
+  for (const locale of ["zh-CN", "en", "hi", "pt-BR", "ja", "de"]) {
+    await popup.locator("#locale-select").selectOption(locale);
+    await waitUntil(async () => (await popup.evaluate(() => document.documentElement.lang)) === locale);
+    for (const width of widths) {
+      await popup.setViewportSize({ width, height: 900 });
+      const layout = await popup.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+      assert.ok(layout.scroll <= layout.viewport, `Horizontal overflow at ${width}px (${locale})`);
+    }
   }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ extensionLoaded: true, manualCheckin: true, duplicatePrevented: true,

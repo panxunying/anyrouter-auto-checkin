@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "AnyRouter & 多站自动签到",
-  "version": "2.1.1",
-  "description": "沿用浏览器登录状态，支持 AnyRouter、OmniAi、星驰API、ChatflowsAI、AgentRouter 每日定时自动签到、启动补签与额度核对。",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "2.2.0",
+  "description": "__MSG_extDescription__",
   "minimum_chrome_version": "120",
   "permissions": ["alarms", "storage", "scripting"],
   "host_permissions": [
@@ -17,7 +18,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "AnyRouter & 多站自动签到",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

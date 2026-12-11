@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter & Multi-Site Auto-Check-in"
+  },
+  "extDescription": {
+    "message": "Nutzt bestehende Browser-Sitzungen für täglichen automatischen Check-in, Nachholen beim Start und Guthabenprüfung auf AnyRouter, OmniAi, Xingchi API, ChatflowsAI und AgentRouter."
+  },
+  "actionTitle": {
+    "message": "AnyRouter & Multi-Site Auto-Check-in"
+  }
+}

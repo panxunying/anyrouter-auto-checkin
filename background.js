@@ -1,11 +1,15 @@
 import { createWorker } from "./lib/worker.js";
+import { t, resolveLocale, detectBrowserLanguage } from "./lib/i18n.js";
 
 const worker = createWorker(chrome);
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   worker.handleMessage(message, sender)
     .then(value => sendResponse({ ok: true, value }))
-    .catch(error => sendResponse({ ok: false, error: error.message || "操作失败，请重新打开插件。" }));
+    .catch(error => {
+      const fallbackLocale = resolveLocale("auto", detectBrowserLanguage(chrome));
+      sendResponse({ ok: false, error: error.message || t("err.operationFailed", {}, fallbackLocale) });
+    });
   return true;
 });
 

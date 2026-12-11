@@ -1,15 +1,17 @@
 # AnyRouter & 多站自动签到
 
+**简体中文** · [English](README.en.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+
 <p>
   <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/%E7%A6%8F%E5%88%A9%E7%AB%99-%E5%9B%BD%E5%86%85%E7%9B%B4%E8%BF%9E%E9%95%9C%E5%83%8F-22d3ee?style=flat-square" alt="福利站国内直连镜像"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare"><img src="https://img.shields.io/badge/%E9%85%8D%E5%A5%97%E5%AF%BC%E8%88%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="AI Coding 福利站导航"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/B%E7%AB%99-%E6%BC%94%E7%A4%BA%E4%B8%8E%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="B站主页"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.1.1-brightgreen?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.0-brightgreen?style=flat-square" alt="Latest Release"></a>
 </p>
 
 Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](https://github.com/panxunying/ai-coding-welfare)（[国内免梯子直连镜像](https://ai.6659993.xyz/) · [GitHub Pages 主站](https://panxunying.github.io/ai-coding-welfare/)）的配套开源自动签到工具。
 
-在浏览器内沿用已登录会话，每日自动完成以下 **5 个站点** 的签到与额度到账核对：
+在浏览器内沿用已登录会话，每日自动完成以下 **5 个站点** 的签到与额度到账核对，并支持与主站一致的 **6 种语言**（简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch）：
 
 1. **AnyRouter**（`https://anyrouter.top/profile`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/anyrouter/)）
 2. **OmniAi**（`https://sub.omniai.cc/custom/daily-checkin`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/omniai/)）
@@ -25,6 +27,13 @@ Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](http
 > - 📺 **B 站频道与演示视频**：[UP 主主页](https://space.bilibili.com/430355212) · [福利站实时榜介绍视频 (`BV152kZzLEPM`)](https://www.bilibili.com/video/BV152kZzLEPM/)
 > - 💬 **项目交流 QQ 群**：`1121553067`（[点击加入 QQ 群](https://qm.qq.com/q/wPrVbwIKs2)）
 
+## 多语言支持
+
+与主站 `ai-coding-welfare` 保持一致（详见 [I18N.md](I18N.md)）：
+
+- **扩展名称与简介（Manifest `_locales`）**：自动跟随 Chrome / Edge 浏览器界面语言，支持 `zh_CN`、`en`、`hi`、`pt_BR`、`ja`、`de`（其他浏览器语言默认回退为英文）。
+- **弹窗界面与徽章提示**：默认跟随浏览器语言，也可在扩展弹窗顶部的 `🌐` 语言选择器中随时手动切换并即时生效，无需重新加载扩展。
+
 ## 下载与安装
 
 - **国内免梯子直连下载**：[anyrouter-auto-checkin.zip（镜像站托管）](https://ai.6659993.xyz/assets/anyrouter-auto-checkin.zip)
@@ -34,7 +43,7 @@ Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](http
 2. Chrome 打开 `chrome://extensions`；Edge 打开 `edge://extensions`。
 3. 开启页面右上角的「开发者模式」，点击「加载已解压的扩展程序」（若已安装旧版，覆盖目录文件后直接点击扩展卡片右下角的 **刷新按钮 ↻** 即可保留原有历史记录升级）。
 4. 在同一浏览器配置中分别登录上述需要签到的网站（尚未注册可在 [福利站镜像](https://ai.6659993.xyz/) 查看各站最新邀请额度与注册说明）。
-5. 点击扩展图标：顶部可一键 **「全部签到」**，也可点击任意站点卡片查看该站点的签到前后余额、差额与历史日记录，或单独开关某个站点的自动签到。
+5. 点击扩展图标：顶部可切换界面语言或一键 **「全部签到」**，也可点击任意站点卡片查看该站点的签到前后余额、差额与历史日记录，或单独开关某个站点的自动签到。
 
 ## 定时与重置规则
 

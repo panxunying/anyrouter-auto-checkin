@@ -6,18 +6,20 @@
   <a href="https://panxunying.github.io/ai-coding-welfare/en/"><img src="https://img.shields.io/badge/Directory-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="AI Coding Free Credits Directory"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.en.md"><img src="https://img.shields.io/badge/Companion%20Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare repository"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili Channel"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.0-brightgreen?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.3.0-brightgreen?style=flat-square" alt="Latest Release"></a>
 </p>
 
 A Chrome / Edge browser extension (Manifest V3) built as the open-source companion auto-check-in tool for the [**AI Coding Free Credits Directory**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.en.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/en/) · [Direct Mirror](https://ai.6659993.xyz/en/)).
 
-It reuses your signed-in browser sessions to automatically perform daily check-ins and verify quota increases across **5 supported sites**, with full **6-language localization** matching the main directory (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
+It reuses your signed-in browser sessions to automatically perform daily check-ins and verify quota increases across **7 supported sites**, with full **6-language localization** matching the main directory (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, resets at `00:00` Beijing Time / UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, resets at `00:00` UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/omniai/))
 3. **Xingchi API (星驰API)** (`https://xingchiapi.com/dashboard`, resets at `00:00` UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/xingchi/))
 4. **ChatflowsAI** (`https://ai.chatflowsai.com/custom/daily-checkin`, resets at **`12:00`** UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/chatflowsai/))
 5. **AgentRouter** (`https://agentrouter.org/console`, resets at `00:00` UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/agentrouter/); requires signing out and back in daily to grant `$25` — you can optionally save your email/password locally inside the extension popup, and it checks today's activity log first to avoid unnecessary logouts)
+6. **QingXiang AI (轻享AI)** (`https://gogo.aiqingxiang.xyz/check-in`, resets at `00:00` UTC+8; Sub2API check-in with daily streak bonuses)
+7. **KEY RUO (Telegram Bot)** (`https://web.telegram.org/k/#@keyruobot`, resets at `00:00` UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/keyruo/); reuses your signed-in Telegram Web session in Chrome to open `@keyruobot` in the background and click Daily Check-in for `+100` pts/day, `+300` pts/day after a 3-day streak)
 
 > [!TIP]
 > **🔗 Related Links**
@@ -48,9 +50,9 @@ Matches the localization scope of `ai-coding-welfare` (see [I18N.md](I18N.md) fo
 
 ## Schedule & Reset Rules
 
-- Midnight-reset sites (AnyRouter, OmniAi, Xingchi API, AgentRouter) run at the configured **Check-in time** (Beijing Time / UTC+8, default `00:10`). If your computer was asleep or the browser was closed, check-ins automatically catch up on startup or when visiting the site.
+- Midnight-reset sites (AnyRouter, OmniAi, Xingchi API, AgentRouter, QingXiang AI, KEY RUO) run at the configured **Check-in time** (Beijing Time / UTC+8, default `00:10`). If your computer was asleep or the browser was closed, check-ins automatically catch up on startup or when visiting the site.
 - **ChatflowsAI** resets daily at `12:00` Beijing Time (UTC+8): if your configured time is earlier than `12:00` (e.g. `00:10` or `10:01`), the extension completes the other sites in the morning and automatically runs ChatflowsAI at **`12:01`** (catching up after wake if asleep).
-- Host permissions are strictly scoped to the 5 domains listed above. Session cookies and `Bearer` tokens are used exclusively inside each site's page context and are never copied to extension storage or sent to any third party.
+- Host permissions are strictly scoped to the 7 domains listed above. Session cookies and `Bearer` tokens are used exclusively inside each site's page context and are never copied to extension storage or sent to any third party.
 
 ## Development & Verification
 

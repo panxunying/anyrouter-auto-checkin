@@ -72,3 +72,23 @@ test("当天已在网页端提前签到时标记已确认且不虚构签到前�
   assert.equal(quotaEvidence(record).kind, "confirmed");
   assert.equal(shouldReviewBalance(record), false);
 });
+
+test("无余额数据源的 Telegram 机器人签到由服务端回复确认后直接标为已确认，不触发余额轮询", () => {
+  const [record] = upsertQuotaRecord([], {
+    account: { id: "778899", username: "tg_778899" },
+    day: "2026-12-11",
+    timestamp: 1796977700000,
+    status: "success",
+    posted: false,
+    serverCheckedIn: true,
+    noBalanceFeed: true,
+    balanceQuota: null,
+    rewardQuota: 100 * 500_000,
+    message: "签到成功！+100 积分（连续 1 天）"
+  }, "keyruo");
+  assert.equal(record.beforeQuota, null);
+  assert.equal(record.afterQuota, null);
+  assert.equal(record.reportedRewardQuota, 100 * 500_000);
+  assert.equal(quotaEvidence(record).kind, "confirmed");
+  assert.equal(shouldReviewBalance(record), false);
+});

@@ -3,7 +3,7 @@
     "message": "AnyRouter & 複数サイト自動チェックイン"
   },
   "extDescription": {
-    "message": "ブラウザのログイン状態をそのまま使い、AnyRouter・OmniAi・Xingchi API・ChatflowsAI・AgentRouter の毎日自動チェックイン、起動時の補完実行、残高確認を行います。"
+    "message": "ブラウザのログイン状態をそのまま使い、AnyRouter・OmniAi・Xingchi API・ChatflowsAI・AgentRouter・QingXiang AI・KEY RUO（Telegram ボット）の毎日自動チェックイン、起動時の補完実行、残高確認を行います。"
   },
   "actionTitle": {
     "message": "AnyRouter & 複数サイト自動チェックイン"

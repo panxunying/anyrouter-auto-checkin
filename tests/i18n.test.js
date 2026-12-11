@@ -139,13 +139,13 @@ test("Worker 根据浏览器语言与设置切换徽章标题和报错语种，�
   const initial = await worker.snapshot();
   assert.equal(initial.locale, "ja");
   assert.equal(initial.browserLocale, "ja");
-  assert.equal(titles.at(-1), t("badge.ready", { total: 5 }, "ja"));
+  assert.equal(titles.at(-1), t("badge.ready", { total: 7 }, "ja"));
 
   const popupSender = { url: "chrome-extension://test-extension/popup/popup.html" };
   const switched = await worker.handleMessage({ type: "SET_SETTINGS", settings: { locale: "de" } }, popupSender);
   assert.equal(switched.locale, "de");
   assert.equal(switched.settings.locale, "de");
-  assert.equal(titles.at(-1), t("badge.ready", { total: 5 }, "de"));
+  assert.equal(titles.at(-1), t("badge.ready", { total: 7 }, "de"));
   assert.deepEqual(switched.retry, retry);
   assert.equal(executed, 0);
 

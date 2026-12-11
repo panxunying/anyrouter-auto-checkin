@@ -6,18 +6,20 @@
   <a href="https://panxunying.github.io/ai-coding-welfare/de/"><img src="https://img.shields.io/badge/Verzeichnis-AI%20Coding%20Guthaben-22d3ee?style=flat-square" alt="Kostenlose API-Guthaben für AI Coding"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.de.md"><img src="https://img.shields.io/badge/Haupt--Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare Repository"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili-Kanal"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.0-brightgreen?style=flat-square" alt="Aktuelles Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.3.0-brightgreen?style=flat-square" alt="Aktuelles Release"></a>
 </p>
 
 Eine Open-Source-Erweiterung für Chrome / Edge (Manifest V3) als Begleitwerkzeug für das Verzeichnis [**Kostenlose API-Guthaben für AI Coding**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.de.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/de/) · [Direkt-Mirror](https://ai.6659993.xyz/de/)).
 
-Sie nutzt deine bestehenden Browser-Sitzungen, um den täglichen Check-in und die Guthabenprüfung auf **5 unterstützten Seiten** zu automatisieren — vollständig lokalisiert in **6 Sprachen**, identisch zur Hauptseite (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
+Sie nutzt deine bestehenden Browser-Sitzungen, um den täglichen Check-in und die Guthabenprüfung auf **7 unterstützten Seiten** zu automatisieren — vollständig lokalisiert in **6 Sprachen**, identisch zur Hauptseite (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, Reset täglich `00:00` Pekinger Zeit / UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, Reset `00:00` UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/omniai/))
 3. **Xingchi API (星驰API)** (`https://xingchiapi.com/dashboard`, Reset `00:00` UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/xingchi/))
 4. **ChatflowsAI** (`https://ai.chatflowsai.com/custom/daily-checkin`, Reset **`12:00`** UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/chatflowsai/))
 5. **AgentRouter** (`https://agentrouter.org/console`, Reset `00:00` UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/agentrouter/); erfordert tägliches Ab- und Neuanmelden für `$25` — E-Mail/Passwort lassen sich optional lokal im Popup speichern, und das Tagesprotokoll wird zuerst geprüft, um unnötige Abmeldungen zu vermeiden)
+6. **QingXiang AI (轻享AI)** (`https://gogo.aiqingxiang.xyz/check-in`, Reset `00:00` UTC+8; Sub2API-Check-in mit steigendem Serienbonus)
+7. **KEY RUO (Telegram-Bot)** (`https://web.telegram.org/k/#@keyruobot`, Reset `00:00` UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/keyruo/); nutzt deine angemeldete Telegram-Web-Sitzung im Hintergrund, öffnet `@keyruobot` und klickt automatisch auf „每日签到“)
 
 > [!TIP]
 > **🔗 Verwandte Links**
@@ -48,9 +50,9 @@ Entspricht exakt dem Sprachumfang von `ai-coding-welfare` (siehe [I18N.md](I18N.
 
 ## Zeitplan & Reset-Regeln
 
-- Seiten mit Mitternachts-Reset (AnyRouter, OmniAi, Xingchi API, AgentRouter) laufen zur eingestellten **Check-in-Zeit** (Pekinger Zeit / UTC+8, Standard `00:10`). Nach Ruhezustand oder geschlossenem Browser wird beim Start bzw. Seitenbesuch automatisch nachgeholt.
+- Seiten mit Mitternachts-Reset (AnyRouter, OmniAi, Xingchi API, AgentRouter, QingXiang AI, KEY RUO) laufen zur eingestellten **Check-in-Zeit** (Pekinger Zeit / UTC+8, Standard `00:10`). Nach Ruhezustand oder geschlossenem Browser wird beim Start bzw. Seitenbesuch automatisch nachgeholt.
 - **ChatflowsAI** setzt seinen Zyklus täglich um `12:00` Uhr Pekinger Zeit (UTC+8) zurück: liegt deine eingestellte Zeit vor `12:00` (z. B. `00:10` oder `10:01`), erledigt die Erweiterung morgens die übrigen Seiten und startet ChatflowsAI automatisch um **`12:01`** (holt nach dem Aufwachen automatisch nach).
-- Host-Berechtigungen beschränken sich strikt auf die 5 genannten Domains. Sitzungs-Cookies und `Bearer`-Tokens werden ausschließlich im Seitenkontext verwendet und niemals im Erweiterungsspeicher abgelegt oder an Dritte gesendet.
+- Host-Berechtigungen beschränken sich strikt auf die 7 genannten Domains. Sitzungs-Cookies und `Bearer`-Tokens werden ausschließlich im Seitenkontext verwendet und niemals im Erweiterungsspeicher abgelegt oder an Dritte gesendet.
 
 ## Entwicklung & Prüfung
 

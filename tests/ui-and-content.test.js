@@ -85,4 +85,24 @@ test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth
   assert.equal(sent.length, 4);
   assert.equal(sent[3].userId, "108");
   assert.equal(sent[3].hasSession, true);
+
+  // 轻享AI site (/check-in uses Sub2API auth_token)
+  vm.runInNewContext(contentScript, createEnv({
+    hostname: "gogo.aiqingxiang.xyz",
+    pathname: "/check-in",
+    storage: { auth_token: "qx_tok", auth_user: JSON.stringify({ id: 209 }) }
+  }));
+  assert.equal(sent.length, 5);
+  assert.equal(sent[4].userId, "209");
+  assert.equal(sent[4].hasSession, true);
+
+  // Telegram Web site (/k/#@keyruobot reads user_auth.id)
+  vm.runInNewContext(contentScript, createEnv({
+    hostname: "web.telegram.org",
+    pathname: "/k/",
+    storage: { user_auth: JSON.stringify({ dcID: 5, id: 778899 }) }
+  }));
+  assert.equal(sent.length, 6);
+  assert.equal(sent[5].userId, "778899");
+  assert.equal(sent[5].hasSession, true);
 });

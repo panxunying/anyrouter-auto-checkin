@@ -6,18 +6,20 @@
   <a href="https://panxunying.github.io/ai-coding-welfare/hi/"><img src="https://img.shields.io/badge/Directory-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="AI Coding मुफ़्त क्रेडिट डायरेक्टरी"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.hi.md"><img src="https://img.shields.io/badge/Companion%20Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare रिपॉज़िटरी"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili चैनल"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.0-brightgreen?style=flat-square" alt="नवीनतम रिलीज़"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.3.0-brightgreen?style=flat-square" alt="नवीनतम रिलीज़"></a>
 </p>
 
 [**AI Coding मुफ़्त क्रेडिट डायरेक्टरी**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.hi.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/hi/) · [डायरेक्ट मिरर](https://ai.6659993.xyz/hi/)) के लिए ओपन-सोर्स Chrome / Edge एक्सटेंशन (Manifest V3)।
 
-यह आपके ब्राउज़र में पहले से लॉग-इन सत्रों का उपयोग करके नीचे दी गई **5 साइटों** पर दैनिक ऑटो चेक-इन और कोटा वृद्धि की जाँच करता है, और मुख्य डायरेक्टरी के समान **6 भाषाओं** (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch) का समर्थन करता है:
+यह आपके ब्राउज़र में पहले से लॉग-इन सत्रों का उपयोग करके नीचे दी गई **7 साइटों** पर दैनिक ऑटो चेक-इन और कोटा वृद्धि की जाँच करता है, और मुख्य डायरेक्टरी के समान **6 भाषाओं** (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch) का समर्थन करता है:
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, बीजिंग समय UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/omniai/))
 3. **Xingchi API (星驰API)** (`https://xingchiapi.com/dashboard`, UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/xingchi/))
 4. **ChatflowsAI** (`https://ai.chatflowsai.com/custom/daily-checkin`, UTC+8 **`12:00`** पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/chatflowsai/))
 5. **AgentRouter** (`https://agentrouter.org/console`, UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/agentrouter/); इस साइट पर `$25` पाने के लिए लॉग-आउट करके दोबारा लॉगिन करना आवश्यक है — आप चाहें तो एक्सटेंशन पॉपअप में केवल स्थानीय स्टोरेज में ईमेल/पासवर्ड सहेज सकते हैं; अनावश्यक लॉग-आउट से बचने के लिए पहले आज का लॉग जाँचा जाता है)
+6. **QingXiang AI (轻享AI)** (`https://gogo.aiqingxiang.xyz/check-in`, UTC+8 `00:00` पर रीसेट; लगातार चेक-इन बोनस के साथ Sub2API दैनिक चेक-इन)
+7. **KEY RUO (Telegram बॉट)** (`https://web.telegram.org/k/#@keyruobot`, UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/keyruo/); ब्राउज़र में लॉग-इन Telegram Web का उपयोग करके बैकग्राउंड में `@keyruobot` खोलता है और दैनिक चेक-इन बटन क्लिक करता है)
 
 > [!TIP]
 > **🔗 संबंधित लिंक**
@@ -48,9 +50,9 @@
 
 ## शेड्यूल और रीसेट नियम
 
-- मध्यरात्रि (`00:00` UTC+8) रीसेट होने वाली साइटें (AnyRouter, OmniAi, Xingchi API, AgentRouter) आपके चुने हुए **चेक-इन समय** (डिफ़ॉल्ट `00:10`, बीजिंग समय) पर चलती हैं; कंप्यूटर स्लीप रहने या ब्राउज़र बंद होने पर स्टार्टअप या साइट खोलने पर स्वतः कैच-अप होता है।
+- मध्यरात्रि (`00:00` UTC+8) रीसेट होने वाली साइटें (AnyRouter, OmniAi, Xingchi API, AgentRouter, QingXiang AI, KEY RUO) आपके चुने हुए **चेक-इन समय** (डिफ़ॉल्ट `00:10`, बीजिंग समय) पर चलती हैं; कंप्यूटर स्लीप रहने या ब्राउज़र बंद होने पर स्टार्टअप या साइट खोलने पर स्वतः कैच-अप होता है।
 - **ChatflowsAI** प्रतिदिन `12:00` बीजिंग समय (UTC+8) पर रीसेट होता है: यदि आपका समय `12:00` से पहले है (जैसे `00:10` या `10:01`), तो सुबह बाकी साइटें पूरी होती हैं और **`12:01`** पर ChatflowsAI का नया चक्र स्वतः चलता है।
-- एक्सटेंशन केवल ऊपर दी गई 5 डोमेन की अनुमति माँगता है। सत्र कुकी और `Bearer` टोकन केवल संबंधित साइट के पेज के भीतर उपयोग होते हैं और कभी एक्सटेंशन स्टोरेज या किसी तीसरे पक्ष को नहीं भेजे जाते।
+- एक्सटेंशन केवल ऊपर दी गई 7 डोमेन की अनुमति माँगता है। सत्र कुकी और `Bearer` टोकन केवल संबंधित साइट के पेज के भीतर उपयोग होते हैं और कभी एक्सटेंशन स्टोरेज या किसी तीसरे पक्ष को नहीं भेजे जाते।
 
 ## विकास और सत्यापन
 

@@ -1,4 +1,4 @@
-import { SITES, DEFAULT_SITE_ID, STORAGE_KEY, formatTime, formatQuota } from "../lib/core.js";
+import { SITES, DEFAULT_SITE_ID, STORAGE_KEY, formatTime, formatQuota, formatQuotaChange } from "../lib/core.js";
 import { latestQuotaRecord } from "../lib/quota-ledger.js";
 import {
   AUTO_LOCALE, detectBrowserLanguage, resolveLocale, getLanguageMeta,
@@ -89,7 +89,10 @@ function evaluateSiteStatus(siteState, globalRunning, globalEnabled, locale) {
     : !autoEnabled ? t("ui.shortPaused", {}, locale) : t("ui.shortWaiting", {}, locale);
   const balanceText = result?.account?.id && result.account.id === siteState.account?.id && result.balanceQuota != null
     ? formatQuota(result.balanceQuota)
-    : record?.afterQuota != null ? formatQuota(record.afterQuota) : t("ui.notConnected", {}, locale);
+    : record?.afterQuota != null ? formatQuota(record.afterQuota)
+    : record?.reportedRewardQuota != null ? formatQuotaChange(record.reportedRewardQuota)
+    : siteState.account?.username ? siteState.account.username
+    : t("ui.notConnected", {}, locale);
 
   return { result, complete, record, credit, verified, isSiteRunning, warning, autoEnabled, mark, tone, shortLabel, balanceText };
 }
@@ -140,6 +143,12 @@ function renderSiteGrid(state, locale) {
       tag.className = "site-tag";
       tag.textContent = t("ui.tagRelogin", {}, locale);
       tag.title = t("ui.tagReloginTitle", {}, locale);
+      head.append(tag);
+    } else if (site.protocol === "telegram-bot-checkin") {
+      const tag = document.createElement("span");
+      tag.className = "site-tag";
+      tag.textContent = t("ui.tagTelegram", {}, locale);
+      tag.title = t("ui.tagTelegramTitle", {}, locale);
       head.append(tag);
     }
 

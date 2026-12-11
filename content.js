@@ -36,7 +36,25 @@
       const userId = readNumericId("user");
       return { hasSession: Boolean(userId), userId };
     }
-    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com)
+    if (location.hostname === "web.telegram.org") {
+      let userId;
+      try {
+        const auth = JSON.parse(localStorage.getItem("user_auth") || "null");
+        if (auth?.id && /^\d+$/.test(String(auth.id)) && Number(auth.id) > 0) userId = String(auth.id);
+        if (!userId) {
+          const acc = JSON.parse(localStorage.getItem("account1") || "null");
+          if (acc?.userId && /^\d+$/.test(String(acc.userId)) && Number(acc.userId) > 0) userId = String(acc.userId);
+        }
+        if (!userId) {
+          const globalState = JSON.parse(localStorage.getItem("tt-global-state") || "null");
+          if (globalState?.currentUserId && /^\d+$/.test(String(globalState.currentUserId)) && Number(globalState.currentUserId) > 0) {
+            userId = String(globalState.currentUserId);
+          }
+        }
+      } catch { /* Ignore Telegram storage read errors. */ }
+      return { hasSession: Boolean(userId), userId };
+    }
+    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz)
     let hasSub2Token = false;
     try {
       hasSub2Token = Boolean(localStorage.getItem("auth_token") || localStorage.getItem("refresh_token"));

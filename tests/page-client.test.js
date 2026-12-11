@@ -448,3 +448,156 @@ test("AgentRouter 密码错误返回不可自动重试的 login_required，避�
   assert.equal(result.retryable, false);
   assert.equal(JSON.stringify(result).includes("SECRET"), false);
 });
+
+test("轻享AI (sub2api-check-in) 调用 /api/v1/check-in/status 与 /api/v1/check-in 并核对连签与锦鲤奖励", async () => {
+  const store = new Map([
+    ["auth_token", "QINGXIANG_ACCESS_SECRET"],
+    ["refresh_token", "QINGXIANG_REFRESH_SECRET"],
+    ["auth_user", JSON.stringify({ id: 209, email: "641770806@qq.com" })]
+  ]);
+  const { result, requests } = await simulate([
+    { body: { code: 0, message: "success", data: { id: 209, email: "641770806@qq.com", username: "", balance: 35 } } },
+    { body: { code: 0, message: "success", data: { enabled: true, checked_in_today: false, check_in_date: "2026-12-02", today_reward: 5.25, current_streak: 1, balance: 35 } } },
+    { body: { code: 0, message: "success", data: { already_checked_in: false, reward_amount: 5.25, koi_win: { won: true, amount: 2 } } } },
+    { body: { code: 0, message: "success", data: { id: 209, email: "641770806@qq.com", username: "", balance: 42.25 } } }
+  ], {
+    site: { id: "qingxiang", name: "轻享AI", origin: "https://gogo.aiqingxiang.xyz", protocol: "sub2api-check-in", resetHour: 0 }
+  }, {
+    location: { origin: "https://gogo.aiqingxiang.xyz" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(result.status, "success");
+  assert.equal(result.account.id, "209");
+  assert.equal(result.account.username, "641770806");
+  assert.equal(result.balanceBeforeQuota, 35 * 500_000);
+  assert.equal(result.balanceQuota, Math.round(42.25 * 500_000));
+  assert.equal(result.rewardQuota, Math.round(7.25 * 500_000));
+  assert.equal(requests[1].url, "https://gogo.aiqingxiang.xyz/api/v1/check-in/status?timezone=Asia%2FShanghai");
+  assert.equal(requests[2].url, "https://gogo.aiqingxiang.xyz/api/v1/check-in");
+  assert.equal(JSON.stringify(result).includes("SECRET"), false);
+});
+
+test("轻享AI 当日已签到时直接返回 already 且不发 POST", async () => {
+  const store = new Map([
+    ["auth_token", "QINGXIANG_ACCESS_SECRET"],
+    ["auth_user", JSON.stringify({ id: 209, email: "641770806@qq.com" })]
+  ]);
+  const { result, requests } = await simulate([
+    { body: { code: 0, message: "success", data: { id: 209, email: "641770806@qq.com", balance: 40.25 } } },
+    { body: { code: 0, message: "success", data: { enabled: true, checked_in_today: true, check_in_date: "2026-12-02", today_reward: 5.25 } } }
+  ], {
+    site: { id: "qingxiang", name: "轻享AI", origin: "https://gogo.aiqingxiang.xyz", protocol: "sub2api-check-in", resetHour: 0 }
+  }, {
+    location: { origin: "https://gogo.aiqingxiang.xyz" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(result.status, "already");
+  assert.equal(result.serverCheckedIn, true);
+  assert.equal(result.rewardQuota, Math.round(5.25 * 500_000));
+  assert.equal(requests.length, 2);
+});
+
+test("KEY RUO (telegram-bot-checkin) 忽略规则菜单中的 +100 积分，点击每日签到按钮并识别机器人回复", async () => {
+  const todayTs = String(Math.floor(timestamp / 1000));
+  let clicked = 0;
+  const bubbles = [];
+  const makeBubble = (mid, text, { ts = todayTs, buttons = [] } = {}) => ({
+    innerText: text,
+    textContent: text,
+    getAttribute: attr => (attr === "data-mid" ? mid : attr === "data-timestamp" ? ts : null),
+    querySelectorAll: sel => (sel.includes("button") ? buttons : [])
+  });
+  const checkinButton = {
+    textContent: "✅ 每日签到",
+    disabled: false,
+    click: () => {
+      clicked++;
+      bubbles.push(makeBubble("102", "签到成功！+100 积分（连续 1 天）"));
+    }
+  };
+  bubbles.push(makeBubble("101", "KEY RUO 活动玩法 每日签到 每天签到 +100 积分 怎么用", { buttons: [checkinButton] }));
+  const chatRoot = {
+    querySelectorAll: sel => {
+      if (sel.includes(".bubble")) return [...bubbles];
+      if (sel.includes("button")) return [checkinButton];
+      return [];
+    }
+  };
+  const store = new Map([["user_auth", JSON.stringify({ dcID: 5, id: 778899 })]]);
+  const { result } = await simulate([], {
+    site: {
+      id: "keyruo", name: "KEY RUO", origin: "https://web.telegram.org",
+      protocol: "telegram-bot-checkin", botUsername: "keyruobot", botTitlePattern: "key\\s*ruo", buttonText: "每日签到", resetHour: 0
+    }
+  }, {
+    setTimeout: callback => { queueMicrotask(callback); return 1; },
+    clearTimeout: () => {},
+    location: { origin: "https://web.telegram.org", hash: "#@keyruobot" },
+    localStorage: { getItem: key => store.get(key) ?? null },
+    document: {
+      body: { innerText: "KEY RUO", classList: { contains: () => false } },
+      documentElement: { innerHTML: "<div id='page-chats'></div>" },
+      querySelector: sel => {
+        if (sel.includes("#column-center .chat")) return chatRoot;
+        if (sel.includes(".peer-title")) return { textContent: "keyruo" };
+        if (sel.includes("#page-chats")) return { style: { display: "" } };
+        return null;
+      },
+      querySelectorAll: () => []
+    }
+  });
+  assert.equal(clicked, 1);
+  assert.equal(result.status, "success");
+  assert.equal(result.account.id, "778899");
+  assert.equal(result.serverCheckedIn, true);
+  assert.equal(result.noBalanceFeed, true);
+  assert.equal(result.rewardQuota, 100 * 500_000);
+});
+
+test("KEY RUO 当日已有机器人签到成功消息时直接确认 already 且不重复点击", async () => {
+  const todayTs = String(Math.floor(timestamp / 1000));
+  let clicked = 0;
+  const checkinButton = { textContent: "✅ 每日签到", disabled: false, click: () => { clicked++; } };
+  const bubbles = [
+    {
+      innerText: "KEY RUO 活动玩法 每天签到 +100 积分 怎么用",
+      textContent: "KEY RUO 活动玩法 每天签到 +100 积分 怎么用",
+      getAttribute: attr => (attr === "data-mid" ? "101" : attr === "data-timestamp" ? todayTs : null),
+      querySelectorAll: sel => (sel.includes("button") ? [checkinButton] : [])
+    },
+    {
+      innerText: "签到成功！+300 积分（连续 3 天）",
+      textContent: "签到成功！+300 积分（连续 3 天）",
+      getAttribute: attr => (attr === "data-mid" ? "102" : attr === "data-timestamp" ? todayTs : null),
+      querySelectorAll: () => []
+    }
+  ];
+  const chatRoot = {
+    querySelectorAll: sel => (sel.includes(".bubble") ? [...bubbles] : sel.includes("button") ? [checkinButton] : [])
+  };
+  const store = new Map([["user_auth", JSON.stringify({ dcID: 5, id: 778899 })]]);
+  const { result } = await simulate([], {
+    site: {
+      id: "keyruo", name: "KEY RUO", origin: "https://web.telegram.org",
+      protocol: "telegram-bot-checkin", botUsername: "keyruobot", botTitlePattern: "key\\s*ruo", buttonText: "每日签到", resetHour: 0
+    }
+  }, {
+    location: { origin: "https://web.telegram.org", hash: "#@keyruobot" },
+    localStorage: { getItem: key => store.get(key) ?? null },
+    document: {
+      body: { innerText: "KEY RUO", classList: { contains: () => false } },
+      documentElement: { innerHTML: "<div id='page-chats'></div>" },
+      querySelector: sel => {
+        if (sel.includes("#column-center .chat")) return chatRoot;
+        if (sel.includes(".peer-title")) return { textContent: "keyruo" };
+        if (sel.includes("#page-chats")) return { style: { display: "" } };
+        return null;
+      },
+      querySelectorAll: () => []
+    }
+  });
+  assert.equal(clicked, 0);
+  assert.equal(result.status, "already");
+  assert.equal(result.serverCheckedIn, true);
+  assert.equal(result.rewardQuota, 300 * 500_000);
+});

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "__MSG_extDescription__",
   "minimum_chrome_version": "120",
   "permissions": ["alarms", "storage", "scripting"],
@@ -11,7 +11,9 @@
     "https://sub.omniai.cc/*",
     "https://xingchiapi.com/*",
     "https://ai.chatflowsai.com/*",
-    "https://agentrouter.org/*"
+    "https://agentrouter.org/*",
+    "https://gogo.aiqingxiang.xyz/*",
+    "https://web.telegram.org/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -40,7 +42,9 @@
         "https://sub.omniai.cc/*",
         "https://xingchiapi.com/*",
         "https://ai.chatflowsai.com/*",
-        "https://agentrouter.org/*"
+        "https://agentrouter.org/*",
+        "https://gogo.aiqingxiang.xyz/*",
+        "https://web.telegram.org/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle",

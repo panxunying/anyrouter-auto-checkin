@@ -4,7 +4,9 @@ import { createWorker } from "../lib/worker.js";
 import { ALARMS, SITES, STORAGE_KEY, normalizeState } from "../lib/core.js";
 
 const timestamp = Date.parse("2026-11-09T04:00:00Z"); // 12:00 CST
-const onlyAnyRouter = { anyrouter: true, omniai: false, xingchi: false, chatflows: false, agentrouter: false };
+const onlyAnyRouter = {
+  anyrouter: true, omniai: false, xingchi: false, chatflows: false, agentrouter: false, qingxiang: false, keyruo: false
+};
 const success = {
   status: "success", message: "签到成功", account: { id: "101", username: "local_test" },
   day: "2026-11-09", balanceQuota: 13_000_000, balanceBeforeQuota: 500_000,
@@ -81,13 +83,13 @@ test("首次自动签到建立定时器、保存结果并关闭自己创建的�
   assert.equal(mock.alarmMap.has(ALARMS.recovery), false);
 });
 
-test("五站点全部启用时顺序完成五站自动签到并清理临时后台页，全部成功后显示绿勾", async () => {
+test("七站点全部启用时顺序完成七站自动签到并清理临时后台页，全部成功后显示绿勾", async () => {
   const mock = fakeBrowser({
     initial: {
       settings: {
         enabled: true,
         time: "00:10",
-        siteEnabled: { anyrouter: true, omniai: true, xingchi: true, chatflows: true, agentrouter: true }
+        siteEnabled: { anyrouter: true, omniai: true, xingchi: true, chatflows: true, agentrouter: true, qingxiang: true, keyruo: true }
       }
     },
     results: options => {
@@ -108,12 +110,45 @@ test("五站点全部启用时顺序完成五站自动签到并清理临时后�
   const afternoon = Date.parse("2026-11-09T04:05:00Z");
   const worker = createWorker(mock.api, { now: () => afternoon, sleep: async () => {} });
   const state = await worker.runCheckin({ reason: "timer" });
-  assert.equal(mock.calls.execute.length, 5);
-  assert.equal(mock.calls.created.length, 5);
-  assert.equal(mock.calls.removed.length, 5);
+  assert.equal(mock.calls.execute.length, 7);
+  assert.equal(mock.calls.created.length, 7);
+  assert.equal(mock.calls.removed.length, 7);
   for (const site of SITES) {
     assert.equal(state.sites[site.id].lastResult.status, "success");
   }
+  assert.equal(mock.calls.badge.at(-1), "✓");
+});
+
+test("Telegram 机器人站点不劫持用户其他聊天标签页，而是创建并回收专用后台标签页", async () => {
+  const mock = fakeBrowser({
+    initial: {
+      settings: {
+        enabled: true,
+        time: "00:10",
+        siteEnabled: { ...onlyAnyRouter, anyrouter: false, keyruo: true }
+      }
+    },
+    tabs: [
+      { id: 33, url: "https://web.telegram.org/k/#-1001234567890", active: true }
+    ],
+    results: () => ({
+      status: "success",
+      message: "签到成功！+100 积分（连续 1 天）",
+      account: { id: "778899", username: "tg_778899" },
+      day: "2026-11-09",
+      balanceQuota: null,
+      rewardQuota: 100 * 500_000,
+      serverCheckedIn: true,
+      noBalanceFeed: true
+    })
+  });
+  const worker = createWorker(mock.api, { now: () => timestamp, sleep: async () => {} });
+  const state = await worker.runCheckin({ reason: "manual", siteId: "keyruo" });
+  assert.equal(mock.calls.execute[0].target.tabId !== 33, true);
+  assert.equal(mock.calls.created.length, 1);
+  assert.deepEqual(mock.calls.removed, mock.calls.created);
+  assert.equal(mock.tabMap.has(33), true);
+  assert.equal(state.sites.keyruo.completed["778899"], "2026-11-09");
   assert.equal(mock.calls.badge.at(-1), "✓");
 });
 

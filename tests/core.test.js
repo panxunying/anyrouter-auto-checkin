@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  dayKey, normalizeState, nextScheduledAt, canRunAutomatically, retryPlan, isSiteUrl
+  dayKey, normalizeState, nextScheduledAt, canRunAutomatically, retryPlan, isSiteUrl,
+  formatQuota, formatQuotaChange
 } from "../lib/core.js";
 
 const time = value => Date.parse(value);
@@ -69,7 +70,7 @@ test("重试会退避并尊重等待窗口，不会在页面信号中频繁重�
   assert.equal(retryPlan(retry, { retryable: false }, now), null);
 });
 
-test("精确匹配七个已授权的 HTTPS 站点域名", () => {
+test("精确匹配八个已授权的 HTTPS 站点域名", () => {
   assert.equal(isSiteUrl("https://anyrouter.top/profile"), true);
   assert.equal(isSiteUrl("https://sub.omniai.cc/custom/daily-checkin"), true);
   assert.equal(isSiteUrl("https://xingchiapi.com/dashboard"), true);
@@ -77,9 +78,18 @@ test("精确匹配七个已授权的 HTTPS 站点域名", () => {
   assert.equal(isSiteUrl("https://agentrouter.org/console"), true);
   assert.equal(isSiteUrl("https://gogo.aiqingxiang.xyz/check-in"), true);
   assert.equal(isSiteUrl("https://web.telegram.org/k/#@keyruobot"), true);
+  assert.equal(isSiteUrl("https://go.penguin.ooo/"), true);
   assert.equal(isSiteUrl("https://anyrouter.top.evil.test/console"), false);
   assert.equal(isSiteUrl("http://xingchiapi.com/dashboard"), false);
   assert.equal(isSiteUrl("http://gogo.aiqingxiang.xyz/check-in"), false);
+  assert.equal(isSiteUrl("http://go.penguin.ooo/"), false);
+});
+
+test("额度格式化支持美元 ($) 与人民币 (¥)", () => {
+  assert.equal(formatQuota(50_000_000, "USD"), "$100.00");
+  assert.equal(formatQuota(50_000_000, "CNY"), "¥100.00");
+  assert.equal(formatQuotaChange(50_000_000, "CNY"), "+¥100.00");
+  assert.equal(formatQuotaChange(-25_000_000, "CNY"), "−¥50.00");
 });
 
 test("密码错误或未配置凭据（retryable=false）时当日不再自动重试", () => {
@@ -108,6 +118,7 @@ test("旧版单站存储升级时无损迁移到 sites.anyrouter 并初始化其
   assert.equal(state.sites.chatflows.account, null);
   assert.equal(state.sites.qingxiang.account, null);
   assert.equal(state.sites.keyruo.account, null);
+  assert.equal(state.sites.penguin.account, null);
   assert.equal(state.settings.time, "10:01");
 });
 

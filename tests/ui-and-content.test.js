@@ -24,6 +24,10 @@ test("网页端提前签到记录在弹窗摘要中展示为今日已完成签�
   assert.equal(credit.kind, "confirmed");
   assert.equal(credit.title, "今日已完成签到");
   assert.match(credit.detail, /\+\$25\.00/);
+
+  const cnyCredit = describeCredit({ ...record, reportedRewardQuota: 50_000_000 }, "zh-CN", "CNY");
+  assert.equal(cnyCredit.kind, "confirmed");
+  assert.match(cnyCredit.detail, /\+¥100\.00/);
 });
 
 test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth_token 登录信号", () => {
@@ -33,10 +37,10 @@ test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth
     constructor(name) { this.name = name; }
     addEventListener(type, handler) { if (type === "message") broadcastHandler = handler; }
   }
-  const createEnv = ({ hostname, pathname, cookie = "", storage = {} }) => ({
+  const createEnv = ({ hostname, pathname, cookie = "", storage = {}, querySelector = () => null }) => ({
     Date,
     location: { hostname, pathname },
-    document: { cookie, hidden: false, addEventListener: () => {} },
+    document: { cookie, hidden: false, addEventListener: () => {}, querySelector },
     window: { addEventListener: () => {} },
     localStorage: { getItem: key => storage[key] ?? null },
     BroadcastChannel: FakeBroadcastChannel,
@@ -105,4 +109,20 @@ test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth
   assert.equal(sent.length, 6);
   assert.equal(sent[5].userId, "778899");
   assert.equal(sent[5].hasSession, true);
+
+  // Penguin Go auth page is ignored; dashboard sends hasSession: true
+  vm.runInNewContext(contentScript, createEnv({
+    hostname: "go.penguin.ooo",
+    pathname: "/",
+    querySelector: sel => (sel.includes("auth-page") || sel === "#root" ? {} : null)
+  }));
+  assert.equal(sent.length, 6);
+
+  vm.runInNewContext(contentScript, createEnv({
+    hostname: "go.penguin.ooo",
+    pathname: "/",
+    querySelector: sel => (sel === "#root" ? {} : null)
+  }));
+  assert.equal(sent.length, 7);
+  assert.equal(sent[6].hasSession, true);
 });

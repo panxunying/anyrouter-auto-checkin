@@ -601,3 +601,66 @@ test("KEY RUO 当日已有机器人签到成功消息时直接确认 already 且
   assert.equal(result.serverCheckedIn, true);
   assert.equal(result.rewardQuota, 300 * 500_000);
 });
+
+test("Penguin Go (penguin-relay) 携带 x-csrf-token 执行每日签到并核对 Gemini 专用额度到账，且不泄露 CSRF 令牌", async () => {
+  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
+  const { result, requests } = await simulate([
+    { body: { user: { id: "usr_a1b2c3-99", username: "penguin_demo", balance: 0, role: "user" }, csrfToken: "CSRF_SECRET_MUST_NOT_LEAK", currency: { displayCurrency: "CNY", cnyPerUsd: 7 } } },
+    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "0" } },
+    { body: { userId: "usr_a1b2c3-99", dailyCheckin: { date: "2026-12-02", claimedToday: false, config: { generalAmount: 0, googleCreditAmount: 100 } } } },
+    { body: { date: "2026-12-02", alreadyClaimed: false, generalAmount: 0, googleCreditAmount: 100 } },
+    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "100000000000000" } }
+  ], { site: penguinSite }, {
+    location: { origin: "https://go.penguin.ooo" }
+  });
+  assert.equal(result.status, "success");
+  assert.equal(result.account.id, "usr_a1b2c3-99");
+  assert.equal(result.account.username, "penguin_demo");
+  assert.equal(result.balanceBeforeQuota, 0);
+  assert.equal(result.balanceQuota, 100 * 500_000);
+  assert.equal(result.rewardQuota, 100 * 500_000);
+  assert.equal(result.balanceFresh, true);
+  assert.equal(requests[3].url, "https://go.penguin.ooo/api/me/daily-checkin");
+  assert.equal(requests[3].init.method, "POST");
+  assert.equal(requests[3].init.headers["x-csrf-token"], "CSRF_SECRET_MUST_NOT_LEAK");
+  assert.equal(requests[3].init.body, "{}");
+  assert.equal(JSON.stringify(result).includes("CSRF_SECRET"), false);
+});
+
+test("Penguin Go 今日已签到时直接返回 already 且不发 POST", async () => {
+  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
+  const { result, requests } = await simulate([
+    { body: { user: { id: "usr_a1b2c3-99", username: "penguin_demo", balance: 0 }, csrfToken: "tok" } },
+    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "100000000000000" } },
+    { body: { userId: "usr_a1b2c3-99", dailyCheckin: { date: "2026-12-02", claimedToday: true, config: { generalAmount: 0, googleCreditAmount: 100 } } } }
+  ], { site: penguinSite }, {
+    location: { origin: "https://go.penguin.ooo" }
+  });
+  assert.equal(result.status, "already");
+  assert.equal(result.serverCheckedIn, true);
+  assert.equal(result.balanceQuota, 100 * 500_000);
+  assert.equal(result.rewardQuota, 100 * 500_000);
+  assert.equal(requests.length, 3);
+});
+
+test("Penguin Go 签到配置为 0 时返回 disabled，未登录时返回 login_required", async () => {
+  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
+  const disabledRun = await simulate([
+    { body: { user: { id: "usr_1", username: "u1" }, csrfToken: "tok" } },
+    { body: { userId: "usr_1", accountUnits: "0", googleCreditUnits: "0" } },
+    { body: { userId: "usr_1", dailyCheckin: { date: "2026-12-02", claimedToday: false, config: { generalAmount: 0, googleCreditAmount: 0 } } } }
+  ], { site: penguinSite }, {
+    location: { origin: "https://go.penguin.ooo" }
+  });
+  assert.equal(disabledRun.result.status, "disabled");
+  assert.equal(disabledRun.requests.length, 3);
+
+  const guestRun = await simulate([
+    { body: { user: null, currency: { displayCurrency: "CNY", cnyPerUsd: 7 } } }
+  ], { site: penguinSite }, {
+    location: { origin: "https://go.penguin.ooo" }
+  });
+  assert.equal(guestRun.result.status, "login_required");
+  assert.equal(guestRun.result.retryable, true);
+  assert.equal(guestRun.requests.length, 1);
+});

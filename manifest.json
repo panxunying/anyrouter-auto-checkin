@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "__MSG_extDescription__",
   "minimum_chrome_version": "120",
   "permissions": ["alarms", "storage", "scripting"],
@@ -13,7 +13,8 @@
     "https://ai.chatflowsai.com/*",
     "https://agentrouter.org/*",
     "https://gogo.aiqingxiang.xyz/*",
-    "https://web.telegram.org/*"
+    "https://web.telegram.org/*",
+    "https://go.penguin.ooo/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -44,7 +45,8 @@
         "https://ai.chatflowsai.com/*",
         "https://agentrouter.org/*",
         "https://gogo.aiqingxiang.xyz/*",
-        "https://web.telegram.org/*"
+        "https://web.telegram.org/*",
+        "https://go.penguin.ooo/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle",

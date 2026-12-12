@@ -3,7 +3,7 @@
     "message": "AnyRouter & Multi-Site Auto Check-in"
   },
   "extDescription": {
-    "message": "Reuses your signed-in browser sessions for scheduled daily check-in, startup catch-up, and quota verification on AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, and KEY RUO (Telegram bot)."
+    "message": "Reuses your signed-in browser sessions for scheduled daily check-in, startup catch-up, and quota verification on AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (Telegram bot), and Penguin Go."
   },
   "actionTitle": {
     "message": "AnyRouter & Multi-Site Auto Check-in"

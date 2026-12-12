@@ -54,6 +54,11 @@
       } catch { /* Ignore Telegram storage read errors. */ }
       return { hasSession: Boolean(userId), userId };
     }
+    if (location.hostname === "go.penguin.ooo") {
+      const isAuthPage = Boolean(document.querySelector("main.auth-page, .auth-page"));
+      const hasDashboard = !isAuthPage && Boolean(document.querySelector("#root"));
+      return { hasSession: hasDashboard, userId: undefined };
+    }
     // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz)
     let hasSub2Token = false;
     try {

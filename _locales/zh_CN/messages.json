@@ -3,7 +3,7 @@
     "message": "AnyRouter & 多站自动签到"
   },
   "extDescription": {
-    "message": "沿用浏览器登录状态，支持 AnyRouter、OmniAi、星驰API、ChatflowsAI、AgentRouter、轻享AI、KEY RUO (TG机器人) 每日定时自动签到、启动补签与额度核对。"
+    "message": "沿用浏览器登录状态，支持 AnyRouter、OmniAi、星驰API、ChatflowsAI、AgentRouter、轻享AI、KEY RUO (TG机器人)、Penguin Go 每日定时自动签到、启动补签与额度核对。"
   },
   "actionTitle": {
     "message": "AnyRouter & 多站自动签到"

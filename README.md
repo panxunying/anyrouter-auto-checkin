@@ -6,12 +6,12 @@
   <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/%E7%A6%8F%E5%88%A9%E7%AB%99-%E5%9B%BD%E5%86%85%E7%9B%B4%E8%BF%9E%E9%95%9C%E5%83%8F-22d3ee?style=flat-square" alt="福利站国内直连镜像"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare"><img src="https://img.shields.io/badge/%E9%85%8D%E5%A5%97%E5%AF%BC%E8%88%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="AI Coding 福利站导航"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/B%E7%AB%99-%E6%BC%94%E7%A4%BA%E4%B8%8E%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="B站主页"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.3.0-brightgreen?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.4.0-brightgreen?style=flat-square" alt="Latest Release"></a>
 </p>
 
 Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](https://github.com/panxunying/ai-coding-welfare)（[国内免梯子直连镜像](https://ai.6659993.xyz/) · [GitHub Pages 主站](https://panxunying.github.io/ai-coding-welfare/)）的配套开源自动签到工具。
 
-在浏览器内沿用已登录会话，每日自动完成以下 **7 个站点** 的签到与额度到账核对，并支持与主站一致的 **6 种语言**（简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch）：
+在浏览器内沿用已登录会话，每日自动完成以下 **8 个站点** 的签到与额度到账核对，并支持与主站一致的 **6 种语言**（简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch）：
 
 1. **AnyRouter**（`https://anyrouter.top/profile`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/anyrouter/)）
 2. **OmniAi**（`https://sub.omniai.cc/custom/daily-checkin`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/omniai/)）
@@ -20,6 +20,7 @@ Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](http
 5. **AgentRouter**（`https://agentrouter.org/console`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/agentrouter/)；该站需退出重登才发放 `$25`，可在本机扩展弹窗中单独保存邮箱/密码，执行前先核对当日签到日志避免无谓登出）
 6. **轻享AI**（`https://gogo.aiqingxiang.xyz/check-in`，北京时间 `00:00` 重置；连签奖励逐日递增，沿用 Sub2API 登录会话自动签到并核对到账）
 7. **KEY RUO（Telegram 机器人）**（`https://web.telegram.org/k/#@keyruobot`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/keyruo/)；沿用浏览器内已登录的 Telegram Web，在后台自动打开 `@keyruobot` 对话并点击「每日签到」按钮，每天 `+100` 积分、连签 3 天起 `+300` 积分）
+8. **Penguin Go**（`https://go.penguin.ooo/`，北京时间 `00:00` 重置；沿用登录会话自动领取每日 Gemini 专用额度 / 通用额度并按人民币 `¥` 核对到账）
 
 > [!TIP]
 > **🔗 相关入口与生态联动**
@@ -49,9 +50,9 @@ Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](http
 
 ## 定时与重置规则
 
-- `00:00` 重置站点（AnyRouter、OmniAi、星驰API、AgentRouter、轻享AI、KEY RUO）按弹窗设定的「签到时间」（默认 `00:10`）执行；跨过时间后启动浏览器或进入网页会自动补签。
+- `00:00` 重置站点（AnyRouter、OmniAi、星驰API、AgentRouter、轻享AI、KEY RUO、Penguin Go）按弹窗设定的「签到时间」（默认 `00:10`）执行；跨过时间后启动浏览器或进入网页会自动补签。
 - **ChatflowsAI** 每天北京时间 `12:00` 重置周期：若你设定的签到时间早于 `12:00`（如 `00:10` 或 `10:01`），扩展会在上午先签完其余站点，并在 **`12:01`** 自动执行 ChatflowsAI 新一轮签到（若电脑在 `12:01` 休眠，唤醒后自动补签）。
-- 仅申请上述 7 个域名的精确网站权限；会话 Cookie 与 `Bearer` 令牌仅在对应站点页面内使用，不传回扩展存储或任何第三方。
+- 仅申请上述 8 个域名的精确网站权限；会话 Cookie 与 `Bearer` 令牌仅在对应站点页面内使用，不传回扩展存储或任何第三方。
 
 ## 开发与验证
 

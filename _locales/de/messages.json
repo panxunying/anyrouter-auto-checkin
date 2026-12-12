@@ -3,7 +3,7 @@
     "message": "AnyRouter & Multi-Site Auto-Check-in"
   },
   "extDescription": {
-    "message": "Nutzt bestehende Browser-Sitzungen für täglichen automatischen Check-in, Nachholen beim Start und Guthabenprüfung auf AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI und KEY RUO (Telegram-Bot)."
+    "message": "Nutzt bestehende Browser-Sitzungen für täglichen automatischen Check-in, Nachholen beim Start und Guthabenprüfung auf AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (Telegram-Bot) und Penguin Go."
   },
   "actionTitle": {
     "message": "AnyRouter & Multi-Site Auto-Check-in"

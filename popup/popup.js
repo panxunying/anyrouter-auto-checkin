@@ -69,7 +69,8 @@ function evaluateSiteStatus(siteState, globalRunning, globalEnabled, locale) {
   const result = siteState.lastResult;
   const complete = Boolean(siteState.account?.id && siteState.completed?.[siteState.account.id] === siteState.today);
   const record = latestQuotaRecord(siteState, siteState.account?.id, siteState.today);
-  const credit = describeCredit(record, locale);
+  const currency = siteState.site?.currency || "USD";
+  const credit = describeCredit(record, locale, currency);
   const verified = credit.kind === "increased" || credit.kind === "confirmed";
   const isSiteRunning = Boolean(globalRunning && (!globalRunning.siteId || globalRunning.siteId === siteState.site.id));
   const resultToday = result?.day === siteState.today;
@@ -88,9 +89,9 @@ function evaluateSiteStatus(siteState, globalRunning, globalEnabled, locale) {
     : complete ? t("ui.shortPendingVerify", {}, locale)
     : !autoEnabled ? t("ui.shortPaused", {}, locale) : t("ui.shortWaiting", {}, locale);
   const balanceText = result?.account?.id && result.account.id === siteState.account?.id && result.balanceQuota != null
-    ? formatQuota(result.balanceQuota)
-    : record?.afterQuota != null ? formatQuota(record.afterQuota)
-    : record?.reportedRewardQuota != null ? formatQuotaChange(record.reportedRewardQuota)
+    ? formatQuota(result.balanceQuota, currency)
+    : record?.afterQuota != null ? formatQuota(record.afterQuota, currency)
+    : record?.reportedRewardQuota != null ? formatQuotaChange(record.reportedRewardQuota, currency)
     : siteState.account?.username ? siteState.account.username
     : t("ui.notConnected", {}, locale);
 
@@ -286,11 +287,12 @@ function render(state) {
       ? t("ui.scheduledNextMessage", { time: formatTime(siteState.nextAt, true, locale), note: scheduleNote }, locale)
       : t("ui.firstUseMessage", { host: site.host, note: scheduleNote }, locale);
 
+  const currency = site.currency || "USD";
   $("site-host").textContent = `${siteName} (${site.host})`;
   $("account").textContent = siteState.account?.username || t("ui.waitingAccount", {}, locale);
   $("balance").textContent = result?.account?.id && result.account.id === siteState.account?.id
-    ? formatQuota(result.balanceQuota)
-    : record?.afterQuota != null ? formatQuota(record.afterQuota) : "—";
+    ? formatQuota(result.balanceQuota, currency)
+    : record?.afterQuota != null ? formatQuota(record.afterQuota, currency) : "—";
 
   renderQuotaSummary(record, {
     before: $("quota-before"),
@@ -298,7 +300,7 @@ function render(state) {
     change: $("quota-change"),
     checked: $("quota-checked"),
     note: $("balance-note")
-  }, autoEnabled ? siteState.balanceReview?.at : null, locale);
+  }, autoEnabled ? siteState.balanceReview?.at : null, locale, currency);
 
   $("site-enabled").disabled = saving || anyRunning;
   $("site-enabled").checked = siteState.enabled !== false;
@@ -325,7 +327,7 @@ function render(state) {
     : t("ui.nextRunAllSitesPaused", {}, locale);
 
   renderHistory(siteState.history, locale);
-  renderQuotaRecords(siteState.quotaRecords, siteState.account?.id, $("quota-records"), $("empty-ledger"), locale);
+  renderQuotaRecords(siteState.quotaRecords, siteState.account?.id, $("quota-records"), $("empty-ledger"), locale, currency);
   $("empty-ledger").nextElementSibling.hidden = !$("empty-ledger").hidden;
 }
 

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "__MSG_extDescription__",
   "minimum_chrome_version": "120",
   "permissions": ["alarms", "storage", "scripting"],
@@ -14,7 +14,7 @@
     "https://agentrouter.org/*",
     "https://gogo.aiqingxiang.xyz/*",
     "https://web.telegram.org/*",
-    "https://go.penguin.ooo/*"
+    "https://apifuli.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -46,7 +46,7 @@
         "https://agentrouter.org/*",
         "https://gogo.aiqingxiang.xyz/*",
         "https://web.telegram.org/*",
-        "https://go.penguin.ooo/*"
+        "https://apifuli.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle",

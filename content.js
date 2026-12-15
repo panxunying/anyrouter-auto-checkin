@@ -1,7 +1,7 @@
 (() => {
   const AUTH_CHANNEL = "new-api:auth-session";
   const AUTH_STORAGE_EVENT = "new-api:auth-session:event";
-  const AUTH_PATH = /^\/(?:sign-in|sign-up|login|register|reset|oauth|setup)(?:[/?#]|$)/;
+  const AUTH_PATH = /^\/(?:sign-in|sign-up|login|register|reset(?:-password)?|forgot-password|email-verify|oauth|setup)(?:[/?#]|$)/;
   let lastIdentity = "";
   let lastSignal = 0;
   let lastAuthEvent = 0;
@@ -54,12 +54,7 @@
       } catch { /* Ignore Telegram storage read errors. */ }
       return { hasSession: Boolean(userId), userId };
     }
-    if (location.hostname === "go.penguin.ooo") {
-      const isAuthPage = Boolean(document.querySelector("main.auth-page, .auth-page"));
-      const hasDashboard = !isAuthPage && Boolean(document.querySelector("#root"));
-      return { hasSession: hasDashboard, userId: undefined };
-    }
-    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz)
+    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz, apifuli.com)
     let hasSub2Token = false;
     try {
       hasSub2Token = Boolean(localStorage.getItem("auth_token") || localStorage.getItem("refresh_token"));

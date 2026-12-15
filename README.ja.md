@@ -6,7 +6,7 @@
   <a href="https://panxunying.github.io/ai-coding-welfare/ja/"><img src="https://img.shields.io/badge/%E3%83%8A%E3%83%93-AI%20Coding%20%E7%84%A1%E6%96%99%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88-22d3ee?style=flat-square" alt="AI Coding 無料クレジット・ナビ"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md"><img src="https://img.shields.io/badge/%E6%9C%AC%E4%BD%93%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare リポジトリ"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-%E3%83%87%E3%83%A2%E3%81%A8%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="Bilibili チャンネル"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.4.0-brightgreen?style=flat-square" alt="最新リリース"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.5.0-brightgreen?style=flat-square" alt="最新リリース"></a>
 </p>
 
 [**AI Coding 無料クレジット・ナビ**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md)（[GitHub Pages](https://panxunying.github.io/ai-coding-welfare/ja/) · [ダイレクトミラー](https://ai.6659993.xyz/ja/)）向けのオープンソース Chrome / Edge 拡張機能（Manifest V3）です。
@@ -20,7 +20,7 @@
 5. **AgentRouter**（`https://agentrouter.org/console`、UTC+8 `00:00` リセット · [登録・設定ガイド](https://panxunying.github.io/ai-coding-welfare/ja/sites/agentrouter/)；このサイトはログアウト後に再ログインすることで `$25` が付与されます。拡張機能ポップアップのローカル領域にメール／パスワードを任意保存でき、実行前に当日ログを確認して不要なログアウトを防ぎます）
 6. **QingXiang AI（轻享AI）**（`https://gogo.aiqingxiang.xyz/check-in`、UTC+8 `00:00` リセット；連続チェックインで報酬が増える Sub2API チェックインに対応）
 7. **KEY RUO（Telegram ボット）**（`https://web.telegram.org/k/#@keyruobot`、UTC+8 `00:00` リセット · [登録・設定ガイド](https://panxunying.github.io/ai-coding-welfare/ja/sites/keyruo/)；Chrome 上のログイン済み Telegram Web を使い、`@keyruobot` の「每日签到」ボタンをバックグラウンドで自動クリックします）
-8. **Penguin Go**（`https://go.penguin.ooo/`、UTC+8 `00:00` リセット；ログイン済みセッションを使い、毎日の Gemini 専用枠・汎用枠チェックイン（人民元 `¥` 表示）と残高反映を確認します）
+8. **APIFuli（AI福利站）**（`https://apifuli.com/checkin`、UTC+8 `00:00` リセット；Sub2API ログインセッションを使い、毎日の連続チェックイン報酬取得と残高反映を確認します）
 
 > [!TIP]
 > **🔗 関連リンク**
@@ -51,7 +51,7 @@
 
 ## スケジュールとリセット仕様
 
-- 深夜 `00:00` リセットのサイト（AnyRouter / OmniAi / Xingchi API / AgentRouter / QingXiang AI / KEY RUO / Penguin Go）は設定した「実行時刻」（北京時間 UTC+8、既定 `00:10`）に実行されます。スリープやブラウザ終了で時刻を過ぎた場合は、起動時または対象サイト閲覧時に自動で補完実行されます。
+- 深夜 `00:00` リセットのサイト（AnyRouter / OmniAi / Xingchi API / AgentRouter / QingXiang AI / KEY RUO / APIFuli）は設定した「実行時刻」（北京時間 UTC+8、既定 `00:10`）に実行されます。スリープやブラウザ終了で時刻を過ぎた場合は、起動時または対象サイト閲覧時に自動で補完実行されます。
 - **ChatflowsAI** は毎日北京時間 `12:00` に周期がリセットされます。設定時刻が `12:00` より前（例：`00:10` や `10:01`）の場合、午前中に他サイトを完了し、**`12:01`** に ChatflowsAI の新周期を自動実行します（スリープ時は復帰後に補完実行）。
 - ホスト権限は上記 8 ドメインのみに限定されています。セッション Cookie や `Bearer` トークンは各サイトページ内のみで使用され、拡張ストレージや外部へ送信されることはありません。
 

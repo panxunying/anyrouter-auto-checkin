@@ -602,65 +602,92 @@ test("KEY RUO 当日已有机器人签到成功消息时直接确认 already 且
   assert.equal(result.rewardQuota, 300 * 500_000);
 });
 
-test("Penguin Go (penguin-relay) 携带 x-csrf-token 执行每日签到并核对 Gemini 专用额度到账，且不泄露 CSRF 令牌", async () => {
-  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
+test("AI福利站 (sub2api-redeem-checkin) 携带 X-User-UI-Request 调用 /api/v1/redeem/checkin 并核对余额到账", async () => {
+  const apifuliSite = { id: "apifuli", name: "AI福利站", origin: "https://apifuli.com", protocol: "sub2api-redeem-checkin", resetHour: 0 };
+  const store = new Map([
+    ["auth_token", "APIFULI_ACCESS_SECRET"],
+    ["refresh_token", "APIFULI_REFRESH_SECRET"],
+    ["auth_user", JSON.stringify({ id: 312, email: "641770806@qq.com" })]
+  ]);
   const { result, requests } = await simulate([
-    { body: { user: { id: "usr_a1b2c3-99", username: "penguin_demo", balance: 0, role: "user" }, csrfToken: "CSRF_SECRET_MUST_NOT_LEAK", currency: { displayCurrency: "CNY", cnyPerUsd: 7 } } },
-    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "0" } },
-    { body: { userId: "usr_a1b2c3-99", dailyCheckin: { date: "2026-12-02", claimedToday: false, config: { generalAmount: 0, googleCreditAmount: 100 } } } },
-    { body: { date: "2026-12-02", alreadyClaimed: false, generalAmount: 0, googleCreditAmount: 100 } },
-    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "100000000000000" } }
-  ], { site: penguinSite }, {
-    location: { origin: "https://go.penguin.ooo" }
+    { body: { code: 0, message: "success", data: { id: 312, email: "641770806@qq.com", username: "", balance: 50 } } },
+    {
+      body: {
+        code: 0,
+        message: "success",
+        data: {
+          enabled: true,
+          checked_in: false,
+          date: "2026-12-02",
+          reward: 50,
+          rewards: [50, 50, 50, 60, 60],
+          consecutive_days: 0,
+          streak_day: 1,
+          progress_count: 0,
+          calendar: [],
+          history: { items: [], total: 0 }
+        }
+      }
+    },
+    { body: { code: 0, message: "success", data: { date: "2026-12-02", checked_in: true, reward: 50, consecutive_days: 1, streak_day: 1, progress_count: 1 } } },
+    { body: { code: 0, message: "success", data: { id: 312, email: "641770806@qq.com", username: "", balance: 100 } } }
+  ], { site: apifuliSite }, {
+    location: { origin: "https://apifuli.com" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
   });
   assert.equal(result.status, "success");
-  assert.equal(result.account.id, "usr_a1b2c3-99");
-  assert.equal(result.account.username, "penguin_demo");
-  assert.equal(result.balanceBeforeQuota, 0);
+  assert.equal(result.account.id, "312");
+  assert.equal(result.account.username, "641770806");
+  assert.equal(result.balanceBeforeQuota, 50 * 500_000);
   assert.equal(result.balanceQuota, 100 * 500_000);
-  assert.equal(result.rewardQuota, 100 * 500_000);
+  assert.equal(result.rewardQuota, 50 * 500_000);
   assert.equal(result.balanceFresh, true);
-  assert.equal(requests[3].url, "https://go.penguin.ooo/api/me/daily-checkin");
-  assert.equal(requests[3].init.method, "POST");
-  assert.equal(requests[3].init.headers["x-csrf-token"], "CSRF_SECRET_MUST_NOT_LEAK");
-  assert.equal(requests[3].init.body, "{}");
-  assert.equal(JSON.stringify(result).includes("CSRF_SECRET"), false);
+  assert.equal(requests[0].init.headers["X-User-UI-Request"], "1");
+  assert.equal(requests[1].url, "https://apifuli.com/api/v1/redeem/checkin?month=2026-12&page=1&page_size=20&timezone=Asia%2FShanghai");
+  assert.equal(requests[1].init.headers["X-User-UI-Request"], "1");
+  assert.equal(requests[2].url, "https://apifuli.com/api/v1/redeem/checkin");
+  assert.equal(requests[2].init.method, "POST");
+  assert.equal(requests[2].init.headers["X-User-UI-Request"], "1");
+  assert.equal(JSON.stringify(result).includes("SECRET"), false);
 });
 
-test("Penguin Go 今日已签到时直接返回 already 且不发 POST", async () => {
-  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
-  const { result, requests } = await simulate([
-    { body: { user: { id: "usr_a1b2c3-99", username: "penguin_demo", balance: 0 }, csrfToken: "tok" } },
-    { body: { userId: "usr_a1b2c3-99", accountUnits: "0", googleCreditUnits: "100000000000000" } },
-    { body: { userId: "usr_a1b2c3-99", dailyCheckin: { date: "2026-12-02", claimedToday: true, config: { generalAmount: 0, googleCreditAmount: 100 } } } }
-  ], { site: penguinSite }, {
-    location: { origin: "https://go.penguin.ooo" }
+test("AI福利站 当日已签到时优先从 history 读取当日奖励且不发 POST，关闭签到返回 disabled", async () => {
+  const apifuliSite = { id: "apifuli", name: "AI福利站", origin: "https://apifuli.com", protocol: "sub2api-redeem-checkin", resetHour: 0 };
+  const store = new Map([
+    ["auth_token", "APIFULI_ACCESS_SECRET"],
+    ["auth_user", JSON.stringify({ id: 312, email: "641770806@qq.com" })]
+  ]);
+  const alreadyRun = await simulate([
+    { body: { code: 0, message: "success", data: { id: 312, email: "641770806@qq.com", balance: 100 } } },
+    {
+      body: {
+        code: 0,
+        message: "success",
+        data: {
+          enabled: true,
+          checked_in: true,
+          date: "2026-12-02",
+          reward: 60,
+          history: { items: [{ date: "2026-12-02", streak_day: 1, reward: 50 }], total: 1 }
+        }
+      }
+    }
+  ], { site: apifuliSite }, {
+    location: { origin: "https://apifuli.com" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
   });
-  assert.equal(result.status, "already");
-  assert.equal(result.serverCheckedIn, true);
-  assert.equal(result.balanceQuota, 100 * 500_000);
-  assert.equal(result.rewardQuota, 100 * 500_000);
-  assert.equal(requests.length, 3);
-});
+  assert.equal(alreadyRun.result.status, "already");
+  assert.equal(alreadyRun.result.serverCheckedIn, true);
+  assert.equal(alreadyRun.result.rewardQuota, 50 * 500_000);
+  assert.equal(alreadyRun.requests.length, 2);
 
-test("Penguin Go 签到配置为 0 时返回 disabled，未登录时返回 login_required", async () => {
-  const penguinSite = { id: "penguin", name: "Penguin Go", origin: "https://go.penguin.ooo", protocol: "penguin-relay", resetHour: 0 };
   const disabledRun = await simulate([
-    { body: { user: { id: "usr_1", username: "u1" }, csrfToken: "tok" } },
-    { body: { userId: "usr_1", accountUnits: "0", googleCreditUnits: "0" } },
-    { body: { userId: "usr_1", dailyCheckin: { date: "2026-12-02", claimedToday: false, config: { generalAmount: 0, googleCreditAmount: 0 } } } }
-  ], { site: penguinSite }, {
-    location: { origin: "https://go.penguin.ooo" }
+    { body: { code: 0, message: "success", data: { id: 312, email: "641770806@qq.com", balance: 100 } } },
+    { body: { code: 0, message: "success", data: { enabled: false, checked_in: false, date: "2026-12-02", reward: 0 } } }
+  ], { site: apifuliSite }, {
+    location: { origin: "https://apifuli.com" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
   });
   assert.equal(disabledRun.result.status, "disabled");
-  assert.equal(disabledRun.requests.length, 3);
-
-  const guestRun = await simulate([
-    { body: { user: null, currency: { displayCurrency: "CNY", cnyPerUsd: 7 } } }
-  ], { site: penguinSite }, {
-    location: { origin: "https://go.penguin.ooo" }
-  });
-  assert.equal(guestRun.result.status, "login_required");
-  assert.equal(guestRun.result.retryable, true);
-  assert.equal(guestRun.requests.length, 1);
+  assert.equal(disabledRun.requests.length, 2);
 });

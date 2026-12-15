@@ -5,7 +5,7 @@ import { ALARMS, SITES, STORAGE_KEY, normalizeState } from "../lib/core.js";
 
 const timestamp = Date.parse("2026-11-09T04:00:00Z"); // 12:00 CST
 const onlyAnyRouter = {
-  anyrouter: true, omniai: false, xingchi: false, chatflows: false, agentrouter: false, qingxiang: false, keyruo: false, penguin: false
+  anyrouter: true, omniai: false, xingchi: false, chatflows: false, agentrouter: false, qingxiang: false, keyruo: false, apifuli: false
 };
 const success = {
   status: "success", message: "签到成功", account: { id: "101", username: "local_test" },
@@ -89,7 +89,7 @@ test("八站点全部启用时顺序完成八站自动签到并清理临时后�
       settings: {
         enabled: true,
         time: "00:10",
-        siteEnabled: { anyrouter: true, omniai: true, xingchi: true, chatflows: true, agentrouter: true, qingxiang: true, keyruo: true, penguin: true }
+        siteEnabled: { anyrouter: true, omniai: true, xingchi: true, chatflows: true, agentrouter: true, qingxiang: true, keyruo: true, apifuli: true }
       }
     },
     results: options => {
@@ -97,7 +97,7 @@ test("八站点全部启用时顺序完成八站自动签到并清理临时后�
       return {
         status: "success",
         message: "签到成功",
-        account: { id: site.id === "penguin" ? "usr_penguin-uuid" : `9${site.resetHour}`, username: `${site.id}_user` },
+        account: { id: `9${site.resetHour}`, username: `${site.id}_user` },
         day: "2026-11-09",
         balanceBeforeQuota: 500_000,
         balanceQuota: 10_500_000,
@@ -116,8 +116,6 @@ test("八站点全部启用时顺序完成八站自动签到并清理临时后�
   for (const site of SITES) {
     assert.equal(state.sites[site.id].lastResult.status, "success");
   }
-  assert.equal(state.sites.penguin.account.id, "usr_penguin-uuid");
-  assert.equal(state.sites.penguin.completed["usr_penguin-uuid"], "2026-11-09");
   assert.equal(mock.calls.badge.at(-1), "✓");
 });
 

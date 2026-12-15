@@ -78,11 +78,11 @@ test("精确匹配八个已授权的 HTTPS 站点域名", () => {
   assert.equal(isSiteUrl("https://agentrouter.org/console"), true);
   assert.equal(isSiteUrl("https://gogo.aiqingxiang.xyz/check-in"), true);
   assert.equal(isSiteUrl("https://web.telegram.org/k/#@keyruobot"), true);
-  assert.equal(isSiteUrl("https://go.penguin.ooo/"), true);
+  assert.equal(isSiteUrl("https://apifuli.com/checkin"), true);
   assert.equal(isSiteUrl("https://anyrouter.top.evil.test/console"), false);
   assert.equal(isSiteUrl("http://xingchiapi.com/dashboard"), false);
   assert.equal(isSiteUrl("http://gogo.aiqingxiang.xyz/check-in"), false);
-  assert.equal(isSiteUrl("http://go.penguin.ooo/"), false);
+  assert.equal(isSiteUrl("http://apifuli.com/checkin"), false);
 });
 
 test("额度格式化支持美元 ($) 与人民币 (¥)", () => {
@@ -118,7 +118,7 @@ test("旧版单站存储升级时无损迁移到 sites.anyrouter 并初始化其
   assert.equal(state.sites.chatflows.account, null);
   assert.equal(state.sites.qingxiang.account, null);
   assert.equal(state.sites.keyruo.account, null);
-  assert.equal(state.sites.penguin.account, null);
+  assert.equal(state.sites.apifuli.account, null);
   assert.equal(state.settings.time, "10:01");
 });
 

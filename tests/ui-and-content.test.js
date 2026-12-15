@@ -110,19 +110,13 @@ test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth
   assert.equal(sent[5].userId, "778899");
   assert.equal(sent[5].hasSession, true);
 
-  // Penguin Go auth page is ignored; dashboard sends hasSession: true
+  // AI福利站 site (/checkin uses Sub2API auth_token)
   vm.runInNewContext(contentScript, createEnv({
-    hostname: "go.penguin.ooo",
-    pathname: "/",
-    querySelector: sel => (sel.includes("auth-page") || sel === "#root" ? {} : null)
-  }));
-  assert.equal(sent.length, 6);
-
-  vm.runInNewContext(contentScript, createEnv({
-    hostname: "go.penguin.ooo",
-    pathname: "/",
-    querySelector: sel => (sel === "#root" ? {} : null)
+    hostname: "apifuli.com",
+    pathname: "/checkin",
+    storage: { auth_token: "fuli_tok", auth_user: JSON.stringify({ id: 312 }) }
   }));
   assert.equal(sent.length, 7);
+  assert.equal(sent[6].userId, "312");
   assert.equal(sent[6].hasSession, true);
 });

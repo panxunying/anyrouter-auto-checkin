@@ -70,7 +70,7 @@ test("重试会退避并尊重等待窗口，不会在页面信号中频繁重�
   assert.equal(retryPlan(retry, { retryable: false }, now), null);
 });
 
-test("精确匹配八个已授权的 HTTPS 站点域名", () => {
+test("精确匹配九个已授权的 HTTPS 站点域名", () => {
   assert.equal(isSiteUrl("https://anyrouter.top/profile"), true);
   assert.equal(isSiteUrl("https://sub.omniai.cc/custom/daily-checkin"), true);
   assert.equal(isSiteUrl("https://xingchiapi.com/dashboard"), true);
@@ -79,10 +79,12 @@ test("精确匹配八个已授权的 HTTPS 站点域名", () => {
   assert.equal(isSiteUrl("https://gogo.aiqingxiang.xyz/check-in"), true);
   assert.equal(isSiteUrl("https://web.telegram.org/k/#@keyruobot"), true);
   assert.equal(isSiteUrl("https://apifuli.com/checkin"), true);
+  assert.equal(isSiteUrl("https://jarvisai.to/custom/perks"), true);
   assert.equal(isSiteUrl("https://anyrouter.top.evil.test/console"), false);
   assert.equal(isSiteUrl("http://xingchiapi.com/dashboard"), false);
   assert.equal(isSiteUrl("http://gogo.aiqingxiang.xyz/check-in"), false);
   assert.equal(isSiteUrl("http://apifuli.com/checkin"), false);
+  assert.equal(isSiteUrl("http://jarvisai.to/custom/perks"), false);
 });
 
 test("额度格式化支持美元 ($) 与人民币 (¥)", () => {
@@ -119,6 +121,7 @@ test("旧版单站存储升级时无损迁移到 sites.anyrouter 并初始化其
   assert.equal(state.sites.qingxiang.account, null);
   assert.equal(state.sites.keyruo.account, null);
   assert.equal(state.sites.apifuli.account, null);
+  assert.equal(state.sites.jarvis.account, null);
   assert.equal(state.settings.time, "10:01");
 });
 

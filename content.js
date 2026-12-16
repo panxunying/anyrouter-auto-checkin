@@ -1,7 +1,7 @@
 (() => {
   const AUTH_CHANNEL = "new-api:auth-session";
   const AUTH_STORAGE_EVENT = "new-api:auth-session:event";
-  const AUTH_PATH = /^\/(?:sign-in|sign-up|login|register|reset(?:-password)?|forgot-password|email-verify|oauth|setup)(?:[/?#]|$)/;
+  const AUTH_PATH = /^\/(?:sign-in|sign-up|login|register|reset(?:-password)?|forgot-password|email-verify|auth|oauth|setup)(?:[/?#]|$)/;
   let lastIdentity = "";
   let lastSignal = 0;
   let lastAuthEvent = 0;
@@ -54,10 +54,14 @@
       } catch { /* Ignore Telegram storage read errors. */ }
       return { hasSession: Boolean(userId), userId };
     }
-    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz, apifuli.com)
+    // Sub2API sites (sub.omniai.cc, xingchiapi.com, ai.chatflowsai.com, gogo.aiqingxiang.xyz, apifuli.com, jarvisai.to)
     let hasSub2Token = false;
     try {
-      hasSub2Token = Boolean(localStorage.getItem("auth_token") || localStorage.getItem("refresh_token"));
+      hasSub2Token = Boolean(
+        localStorage.getItem("auth_token")
+        || localStorage.getItem("refresh_token")
+        || (location.hostname === "jarvisai.to" && typeof sessionStorage !== "undefined" && sessionStorage.getItem("jv_tok"))
+      );
     } catch { hasSub2Token = false; }
     const userId = hasSub2Token ? readNumericId("auth_user") : undefined;
     return { hasSession: hasSub2Token, userId };

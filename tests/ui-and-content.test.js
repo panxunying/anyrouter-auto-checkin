@@ -119,4 +119,14 @@ test("content.js 同时支持 AnyRouter Cookie/BroadcastChannel 与 Sub2API auth
   assert.equal(sent.length, 7);
   assert.equal(sent[6].userId, "312");
   assert.equal(sent[6].hasSession, true);
+
+  // 贾维斯 site (/custom/perks uses Sub2API auth_token)
+  vm.runInNewContext(contentScript, createEnv({
+    hostname: "jarvisai.to",
+    pathname: "/custom/perks",
+    storage: { auth_token: "jarvis_tok", auth_user: JSON.stringify({ id: 418 }) }
+  }));
+  assert.equal(sent.length, 8);
+  assert.equal(sent[7].userId, "418");
+  assert.equal(sent[7].hasSession, true);
 });

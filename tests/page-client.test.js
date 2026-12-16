@@ -691,3 +691,143 @@ test("AI福利站 当日已签到时优先从 history 读取当日奖励且不�
   assert.equal(disabledRun.result.status, "disabled");
   assert.equal(disabledRun.requests.length, 2);
 });
+
+test("贾维斯 (sub2api-perks-checkin) 调用 /perks/api/status 与 /perks/api/checkin 并核对余额到账", async () => {
+  const jarvisSite = { id: "jarvis", name: "贾维斯", origin: "https://jarvisai.to", protocol: "sub2api-perks-checkin", resetHour: 0 };
+  const store = new Map([
+    ["auth_token", "JARVIS_ACCESS_SECRET"],
+    ["refresh_token", "JARVIS_REFRESH_SECRET"],
+    ["auth_user", JSON.stringify({ id: 418, email: "demo@example.com" })]
+  ]);
+  const { result, requests } = await simulate([
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", username: "", balance: 620 } } },
+    {
+      body: {
+        user: { id: 418, name: "demo", banned: false },
+        checkin: {
+          done: false,
+          amount: 340,
+          streak: 2,
+          tomorrow: 360,
+          ladder: [300, 320, 340, 360, 380, 400, 420],
+          month: ["20261214", "20261215"],
+          today: "20261216"
+        }
+      }
+    },
+    { body: { amount: 340, streak: 3 } },
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", username: "", balance: 960 } } }
+  ], { site: jarvisSite }, {
+    location: { origin: "https://jarvisai.to" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(result.status, "success");
+  assert.equal(result.account.id, "418");
+  assert.equal(result.account.username, "demo");
+  assert.equal(result.day, "2026-12-16");
+  assert.equal(result.balanceBeforeQuota, 620 * 500_000);
+  assert.equal(result.balanceQuota, 960 * 500_000);
+  assert.equal(result.rewardQuota, 340 * 500_000);
+  assert.equal(result.balanceFresh, true);
+  assert.equal(result.posted, true);
+  assert.equal(requests[0].init.headers["X-User-UI-Request"], "1");
+  assert.equal(requests[1].url, "https://jarvisai.to/perks/api/status");
+  assert.equal(requests[1].init.headers["X-User-UI-Request"], undefined);
+  assert.equal(requests[1].init.headers.Authorization, "Bearer JARVIS_ACCESS_SECRET");
+  assert.equal(requests[2].url, "https://jarvisai.to/perks/api/checkin");
+  assert.equal(requests[2].init.method, "POST");
+  assert.equal(requests[3].init.headers["X-User-UI-Request"], "1");
+  assert.equal(JSON.stringify(result).includes("SECRET"), false);
+});
+
+test("贾维斯 当日已签到不发 POST，停用账号返回 disabled，封顶零加额仍确认签到", async () => {
+  const jarvisSite = { id: "jarvis", name: "贾维斯", origin: "https://jarvisai.to", protocol: "sub2api-perks-checkin", resetHour: 0 };
+  const store = new Map([
+    ["auth_token", "JARVIS_ACCESS_SECRET"],
+    ["auth_user", JSON.stringify({ id: 418, email: "demo@example.com" })]
+  ]);
+  const alreadyRun = await simulate([
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 960 } } },
+    {
+      body: {
+        user: { id: 418, name: "demo", banned: false },
+        checkin: { done: true, amount: 340, streak: 3, today: "20261216" }
+      }
+    }
+  ], { site: jarvisSite }, {
+    location: { origin: "https://jarvisai.to" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(alreadyRun.result.status, "already");
+  assert.equal(alreadyRun.result.day, "2026-12-16");
+  assert.equal(alreadyRun.result.serverCheckedIn, true);
+  assert.equal(alreadyRun.result.rewardQuota, 340 * 500_000);
+  assert.equal(alreadyRun.requests.length, 2);
+
+  const bannedRun = await simulate([
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 960 } } },
+    {
+      body: {
+        user: { id: 418, name: "demo", banned: true },
+        checkin: { done: false, amount: 340, streak: 2, today: "20261216" }
+      }
+    }
+  ], { site: jarvisSite }, {
+    location: { origin: "https://jarvisai.to" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(bannedRun.result.status, "disabled");
+  assert.equal(bannedRun.requests.length, 2);
+
+  const cappedRun = await simulate([
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 5000 } } },
+    {
+      body: {
+        user: { id: 418, name: "demo", banned: false },
+        checkin: { done: false, amount: 420, streak: 7, today: "20261216" }
+      }
+    },
+    { body: { amount: 0, streak: 8, capped: true, cap: 5000 } },
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 5000 } } }
+  ], { site: jarvisSite }, {
+    location: { origin: "https://jarvisai.to" },
+    localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, val) => store.set(key, val) }
+  });
+  assert.equal(cappedRun.result.status, "success");
+  assert.equal(cappedRun.result.serverCheckedIn, true);
+  assert.equal(cappedRun.result.posted, false);
+  assert.equal(cappedRun.result.balanceBeforeQuota, undefined);
+  assert.equal(cappedRun.result.balanceQuota, 5000 * 500_000);
+  assert.equal(cappedRun.result.rewardQuota, 0);
+  assert.equal(cappedRun.requests.length, 4);
+});
+
+test("贾维斯 支持独立 /perks/ 页面 (#cib + sessionStorage jv_tok) 与已签过 400 冲突", async () => {
+  const jarvisSite = { id: "jarvis", name: "贾维斯", origin: "https://jarvisai.to", protocol: "sub2api-perks-checkin", resetHour: 0 };
+  const sessionStore = new Map([["jv_tok", "JARVIS_SESSION_SECRET"]]);
+  const { result, requests } = await simulate([
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 960 } } },
+    {
+      body: {
+        user: { id: 418, name: "demo", banned: false },
+        checkin: { done: false, amount: 340, streak: 2, today: "20261216" }
+      }
+    },
+    { status: 400, body: { error: "今天已经签过到了" } },
+    { body: { code: 0, message: "success", data: { id: 418, email: "demo@example.com", balance: 960 } } }
+  ], { site: jarvisSite }, {
+    location: { origin: "https://jarvisai.to" },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    sessionStorage: { getItem: key => sessionStore.get(key) ?? null },
+    document: {
+      body: { innerText: "签到 · 战甲补给" },
+      documentElement: { innerHTML: "<main><button id='cib'>签到领取</button></main>" },
+      querySelector: sel => (sel.includes("#cib") ? {} : null)
+    }
+  });
+  assert.equal(result.status, "already");
+  assert.equal(result.serverCheckedIn, true);
+  assert.equal(result.day, "2026-12-16");
+  assert.equal(requests[1].init.headers.Authorization, "Bearer JARVIS_SESSION_SECRET");
+  assert.equal(JSON.stringify(result).includes("SECRET"), false);
+});

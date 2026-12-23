@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter et Check-in Auto Multisite"
+  },
+  "extDescription": {
+    "message": "Réutilise vos sessions navigateur connectées pour le check-in quotidien planifié, le rattrapage au démarrage et la vérification de solde sur AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (bot Telegram), APIFuli et Jarvis."
+  },
+  "actionTitle": {
+    "message": "AnyRouter et Check-in Auto Multisite"
+  }
+}

@@ -245,9 +245,12 @@ try {
   assert.equal(signInRequests, beforeAlreadyOnWeb);
 
   const widths = [320, 380, 768, 1024, 1440];
-  for (const locale of ["zh-CN", "en", "hi", "pt-BR", "ja", "de"]) {
+  const allLocales = ["zh-CN", "zh-TW", "en", "es", "pt-BR", "de", "fr", "ja", "ko", "hi", "ar", "ru", "uk", "tr", "th", "id"];
+  for (const locale of allLocales) {
     await popup.locator("#locale-select").selectOption(locale);
     await waitUntil(async () => (await popup.evaluate(() => document.documentElement.lang)) === locale);
+    const expectedDir = locale === "ar" ? "rtl" : "ltr";
+    assert.equal(await popup.evaluate(() => document.documentElement.dir), expectedDir, `Unexpected dir for ${locale}`);
     for (const width of widths) {
       await popup.setViewportSize({ width, height: 900 });
       const layout = await popup.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));

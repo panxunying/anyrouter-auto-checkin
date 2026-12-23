@@ -1,17 +1,17 @@
 # AnyRouter और मल्टी-साइट ऑटो चेक-इन
 
-[简体中文](README.md) · [English](README.en.md) · **हिन्दी** · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **हिन्दी** · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://panxunying.github.io/ai-coding-welfare/hi/"><img src="https://img.shields.io/badge/Directory-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="AI Coding मुफ़्त क्रेडिट डायरेक्टरी"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.hi.md"><img src="https://img.shields.io/badge/Companion%20Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare रिपॉज़िटरी"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili चैनल"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="नवीनतम रिलीज़"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="नवीनतम रिलीज़"></a>
 </p>
 
 [**AI Coding मुफ़्त क्रेडिट डायरेक्टरी**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.hi.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/hi/) · [डायरेक्ट मिरर](https://ai.6659993.xyz/hi/)) के लिए ओपन-सोर्स Chrome / Edge एक्सटेंशन (Manifest V3)।
 
-यह आपके ब्राउज़र में पहले से लॉग-इन सत्रों का उपयोग करके नीचे दी गई **9 साइटों** पर दैनिक ऑटो चेक-इन और कोटा वृद्धि की जाँच करता है, और मुख्य डायरेक्टरी के समान **6 भाषाओं** (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch) का समर्थन करता है:
+यह आपके ब्राउज़र में पहले से लॉग-इन सत्रों का उपयोग करके नीचे दी गई **9 साइटों** पर दैनिक ऑटो चेक-इन और कोटा वृद्धि की जाँच करता है, और मुख्य डायरेक्टरी के समान **16 भाषाओं** (简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia) का समर्थन करता है:
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, बीजिंग समय UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, UTC+8 `00:00` पर रीसेट · [रजिस्ट्रेशन व सेटअप गाइड](https://panxunying.github.io/ai-coding-welfare/hi/sites/omniai/))
@@ -35,7 +35,7 @@
 
 मुख्य साइट `ai-coding-welfare` के समान भाषा कवरेज (विवरण के लिए [I18N.md](I18N.md) देखें):
 
-- **एक्सटेंशन नाम व विवरण (`_locales`)**: Chrome / Edge ब्राउज़र की भाषा के अनुसार स्वतः `zh_CN`, `en`, `hi`, `pt_BR`, `ja`, `de` में बदलता है (अन्य भाषाओं के लिए डिफ़ॉल्ट `en` है)।
+- **एक्सटेंशन नाम व विवरण (`_locales`)**: Chrome / Edge ब्राउज़र की भाषा के अनुसार स्वतः `zh_CN`, `zh_TW`, `en`, `es`, `pt_BR`, `de`, `fr`, `ja`, `ko`, `hi`, `ar`, `ru`, `uk`, `tr`, `th`, `id` में बदलता है (अन्य भाषाओं के लिए डिफ़ॉल्ट `en` है)।
 - **पॉपअप UI और टूलबार टूलटिप**: डिफ़ॉल्ट रूप से ब्राउज़र की भाषा का पालन करता है, और पॉपअप के शीर्ष पर स्थित `🌐` भाषा चयनकर्ता से बिना रीलोड किए तुरंत भाषा बदली जा सकती है।
 - **नोट**: अपस्ट्रीम वेबसाइटों का इंटरफ़ेस और सर्वर द्वारा सीधे भेजे जाने वाले कुछ त्रुटि संदेश चीनी में रह सकते हैं।
 

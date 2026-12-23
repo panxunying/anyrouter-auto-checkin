@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter และเช็กอินอัตโนมัติหลายเว็บไซต์"
+  },
+  "extDescription": {
+    "message": "ใช้เซสชันเบราว์เซอร์ที่เข้าสู่ระบบไว้เพื่อเช็กอินรายวันตามเวลา เก็บตกเมื่อเปิดเบราว์เซอร์ และตรวจสอบโควตาบน AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (บอต Telegram), APIFuli และ Jarvis"
+  },
+  "actionTitle": {
+    "message": "AnyRouter และเช็กอินอัตโนมัติหลายเว็บไซต์"
+  }
+}

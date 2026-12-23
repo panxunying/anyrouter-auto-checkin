@@ -43,7 +43,7 @@ for (const lang of LANGUAGES) {
   }
 }
 
-// 2. Validate runtime i18n catalogs across all 6 languages
+// 2. Validate runtime i18n catalogs across all 16 languages
 validateAllCatalogs();
 
 // 3. Validate every data-i18n* attribute in popup/popup.html exists in all catalogs
@@ -76,7 +76,7 @@ for (const relPath of ["lib/page-client.js", "lib/worker.js"]) {
   }
 }
 
-// 5. Validate all 6 localized READMEs exist, cross-link each other, and match current release version
+// 5. Validate all 16 localized READMEs exist, cross-link each other, and match current release version
 for (const lang of LANGUAGES) {
   const readmePath = resolve(root, lang.readme);
   assert.ok(existsSync(readmePath), `缺少多语言文档：${lang.readme}`);

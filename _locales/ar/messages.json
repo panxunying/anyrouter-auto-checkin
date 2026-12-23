@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "تسجيل الحضور التلقائي لـ AnyRouter ومواقع متعددة"
+  },
+  "extDescription": {
+    "message": "تعيد استخدام جلسات المتصفح المسجّلة لتسجيل الحضور اليومي المجدول واستدراك الفائت والتحقق من الحصة على AnyRouter وOmniAi وXingchi API وChatflowsAI وAgentRouter وQingXiang AI وKEY RUO (بوت Telegram) وAPIFuli وJarvis."
+  },
+  "actionTitle": {
+    "message": "تسجيل الحضور التلقائي لـ AnyRouter ومواقع متعددة"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter ve Çoklu Site Otomatik Check-in"
+  },
+  "extDescription": {
+    "message": "AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (Telegram botu), APIFuli ve Jarvis üzerinde zamanlanmış günlük check-in, başlangıç telafisi ve kota doğrulaması için tarayıcı oturumlarınızı yeniden kullanır."
+  },
+  "actionTitle": {
+    "message": "AnyRouter ve Çoklu Site Otomatik Check-in"
+  }
+}

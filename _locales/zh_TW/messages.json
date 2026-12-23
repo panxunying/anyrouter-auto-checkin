@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter & 多站自動簽到"
+  },
+  "extDescription": {
+    "message": "沿用瀏覽器登入工作階段，支援 AnyRouter、OmniAi、星馳API、ChatflowsAI、AgentRouter、輕享AI、KEY RUO (TG機器人)、AI福利站、賈維斯 每日定時自動簽到、啟動補簽與額度核對。"
+  },
+  "actionTitle": {
+    "message": "AnyRouter & 多站自動簽到"
+  }
+}

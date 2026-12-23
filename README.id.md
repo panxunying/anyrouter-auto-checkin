@@ -48,7 +48,7 @@ Selaras dengan cakupan 16 bahasa di `ai-coding-welfare` (lihat [I18N.md](I18N.md
 2. Buka `chrome://extensions` di Chrome, atau `edge://extensions` di Edge.
 3. Aktifkan **Mode developer (Developer mode)** di pojok kanan atas lalu klik **Muat yang belum dibuka (Load unpacked)** (jika memperbarui versi lama, timpa file di folder yang sama lalu klik tombol **Muat ulang ↻** pada kartu ekstensi agar riwayat lokal tetap terjaga).
 4. Masuk ke situs yang ingin Anda check-in pada profil browser yang sama (lihat [Direktori Kredit Gratis AI Coding](https://panxunying.github.io/ai-coding-welfare/id/) untuk bonus undangan dan aturan pendaftaran terbaru).
-5. Klik ikon ekstensi: ganti bahasa atau klik **Check-in Semua** di bagian atas, pilih kartu situs mana saja untuk memeriksa saldo sebelum/sesudah dan riwayat kuota harian, atau aktifkan/nonaktifkan check-in otomatis per situs.
+5. Klik ikon ekstensi: ganti bahasa atau klik **Mulai Semua** di bagian atas, pilih kartu situs mana saja untuk memeriksa saldo sebelum/sesudah dan riwayat kuota harian, atau aktifkan/nonaktifkan check-in otomatis per situs.
 
 ## Jadwal & Aturan Reset
 

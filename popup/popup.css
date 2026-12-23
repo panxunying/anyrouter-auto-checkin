@@ -32,7 +32,7 @@ h2 { font-size: 13px; font-weight: 600; line-height: 1.5; }
 .header-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
 .header-brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
 .header-brand img { flex: 0 0 30px; width: 30px; height: 30px; }
-.header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .header-subtitle { color: var(--muted); font-size: 11px; line-height: 1.45; }
 .locale-picker {
   display: inline-flex;

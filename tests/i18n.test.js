@@ -112,7 +112,8 @@ test("主站互链与时间格式化随语种切换", () => {
   const ts = Date.parse("2026-12-06T04:05:00Z");
   for (const lang of LANGUAGES) {
     const urls = getMainSiteUrls(lang.id);
-    assert.equal(urls.mirrorHome, `https://ai.6659993.xyz/${lang.mainSitePath}`);
+    assert.equal(urls.forumHome, "https://ai.6659993.xyz/");
+    assert.equal(urls.mirrorHome, `https://ai.6659993.xyz/${lang.id === "zh-CN" ? "guide/" : lang.mainSitePath}`);
     assert.equal(urls.pagesHome, `https://panxunying.github.io/ai-coding-welfare/${lang.mainSitePath}`);
     if (lang.id === "zh-CN") {
       assert.equal(urls.welfareRepo, "https://github.com/panxunying/ai-coding-welfare");

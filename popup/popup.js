@@ -49,6 +49,7 @@ function applyStaticLocale(locale, browserLocale) {
   }
 
   const urls = getMainSiteUrls(locale);
+  if ($("link-forum")) $("link-forum").href = urls.forumHome;
   if ($("link-mirror")) $("link-mirror").href = urls.mirrorHome;
   if ($("link-repo")) $("link-repo").href = urls.welfareRepo;
   if ($("link-source")) $("link-source").href = urls.extensionRepo;

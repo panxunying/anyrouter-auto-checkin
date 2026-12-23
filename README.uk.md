@@ -3,10 +3,11 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · **Українська** · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
+  <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/Tokenhub%20FREE-%D0%A4%D0%BE%D1%80%D1%83%D0%BC-ff9900?style=flat-square" alt="Форум Tokenhub FREE"></a>
   <a href="https://panxunying.github.io/ai-coding-welfare/uk/"><img src="https://img.shields.io/badge/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-AI%20Coding%20%D0%9A%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D0%B8-22d3ee?style=flat-square" alt="Каталог безкоштовних кредитів AI Coding"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.uk.md"><img src="https://img.shields.io/badge/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D1%96%D0%B9-ai--coding--welfare-7c5cff?style=flat-square" alt="Репозиторій ai-coding-welfare"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-%D0%94%D0%B5%D0%BC%D0%BE%20%D1%82%D0%B0%20%D0%BE%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F-fb7299?style=flat-square" alt="Канал Bilibili"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Останній реліз"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.1-brightgreen?style=flat-square" alt="Останній реліз"></a>
 </p>
 
 Розширення з відкритим вихідним кодом для Chrome / Edge (Manifest V3) — інструмент автоматичного чек-іну, створений як супутник до [**Каталогу безкоштовних кредитів AI Coding**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.uk.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/uk/) · [Пряме дзеркало](https://ai.6659993.xyz/uk/)).
@@ -26,6 +27,7 @@
 > [!TIP]
 > **🔗 Корисні посилання**
 > - 🌐 **Каталог безкоштовних кредитів AI Coding (GitHub Pages)**: <https://panxunying.github.io/ai-coding-welfare/uk/>
+> - 💬 **Форум Tokenhub FREE**: <https://ai.6659993.xyz/> (Відгуки й обговорення)
 > - ⚡ **Пряме дзеркало (швидкий доступ у материковому Китаї)**: <https://ai.6659993.xyz/uk/> (автоматично оновлює 15+ провайдерів кожні 6 годин)
 > - ⭐ **Репозиторій основного каталогу**: <https://github.com/panxunying/ai-coding-welfare/blob/main/README.uk.md>
 > - 📺 **Канал Bilibili та демо-відео (кит.)**: [Канал](https://space.bilibili.com/430355212) · [Огляд каталогу (`BV152kZzLEPM`)](https://www.bilibili.com/video/BV152kZzLEPM/)

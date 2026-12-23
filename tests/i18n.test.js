@@ -9,8 +9,11 @@ import { formatTime, normalizeSettings, STORAGE_KEY, normalizeState, SITES } fro
 import { createWorker } from "../lib/worker.js";
 import { describeCredit } from "../popup/quota-view.js";
 
-test("6 语种运行时字典结构完整，所有键名与占位符完全一致", () => {
-  assert.deepEqual(LANGUAGES.map(l => l.id), ["zh-CN", "en", "hi", "pt-BR", "ja", "de"]);
+test("16 语种运行时字典结构完整，所有键名与占位符完全一致", () => {
+  assert.deepEqual(
+    LANGUAGES.map(l => l.id),
+    ["zh-CN", "zh-TW", "en", "es", "pt-BR", "de", "fr", "ja", "ko", "hi", "ar", "ru", "uk", "tr", "th", "id"]
+  );
   assert.doesNotThrow(() => validateAllCatalogs());
   for (const lang of LANGUAGES) {
     for (const site of SITES) {
@@ -20,28 +23,45 @@ test("6 语种运行时字典结构完整，所有键名与占位符完全一致
   }
 });
 
-test("浏览器语言自动匹配与手动覆盖符合主站 6 语种规则", () => {
+test("浏览器语言自动匹配与手动覆盖符合主站 16 语种规则", () => {
   assert.equal(matchBrowserLanguage("zh-CN"), "zh-CN");
-  assert.equal(matchBrowserLanguage("zh-TW"), "zh-CN");
-  assert.equal(matchBrowserLanguage("zh_HK"), "zh-CN");
+  assert.equal(matchBrowserLanguage("zh-SG"), "zh-CN");
+  assert.equal(matchBrowserLanguage("zh-Hans"), "zh-CN");
+  assert.equal(matchBrowserLanguage("zh-TW"), "zh-TW");
+  assert.equal(matchBrowserLanguage("zh_HK"), "zh-TW");
+  assert.equal(matchBrowserLanguage("zh-Hant-TW"), "zh-TW");
   assert.equal(matchBrowserLanguage("en-US"), "en");
   assert.equal(matchBrowserLanguage("en-GB"), "en");
-  assert.equal(matchBrowserLanguage("hi-IN"), "hi");
+  assert.equal(matchBrowserLanguage("es-ES"), "es");
+  assert.equal(matchBrowserLanguage("es-MX"), "es");
   assert.equal(matchBrowserLanguage("pt-BR"), "pt-BR");
   assert.equal(matchBrowserLanguage("pt-PT"), "pt-BR");
-  assert.equal(matchBrowserLanguage("ja-JP"), "ja");
   assert.equal(matchBrowserLanguage("de-DE"), "de");
-  assert.equal(matchBrowserLanguage("fr-FR"), "en");
-  assert.equal(matchBrowserLanguage("ko-KR"), "en");
+  assert.equal(matchBrowserLanguage("fr-FR"), "fr");
+  assert.equal(matchBrowserLanguage("ja-JP"), "ja");
+  assert.equal(matchBrowserLanguage("ko-KR"), "ko");
+  assert.equal(matchBrowserLanguage("hi-IN"), "hi");
+  assert.equal(matchBrowserLanguage("ar-SA"), "ar");
+  assert.equal(matchBrowserLanguage("ru-RU"), "ru");
+  assert.equal(matchBrowserLanguage("uk-UA"), "uk");
+  assert.equal(matchBrowserLanguage("tr-TR"), "tr");
+  assert.equal(matchBrowserLanguage("th-TH"), "th");
+  assert.equal(matchBrowserLanguage("id-ID"), "id");
+  assert.equal(matchBrowserLanguage("in-ID"), "id");
+  assert.equal(matchBrowserLanguage("sv-SE"), "en");
+  assert.equal(matchBrowserLanguage("nl-NL"), "en");
   assert.equal(matchBrowserLanguage(""), null);
 
   assert.equal(resolveLocale(AUTO_LOCALE, "ja-JP"), "ja");
-  assert.equal(resolveLocale(AUTO_LOCALE, "es-ES"), "en");
+  assert.equal(resolveLocale(AUTO_LOCALE, "es-ES"), "es");
+  assert.equal(resolveLocale(AUTO_LOCALE, "sv-SE"), "en");
   assert.equal(resolveLocale("de", "zh-CN"), "de");
   assert.equal(resolveLocale("invalid", "hi-IN"), "hi");
 
   assert.equal(normalizeSettings().locale, AUTO_LOCALE);
   assert.equal(normalizeSettings({ locale: "pt-BR" }).locale, "pt-BR");
+  assert.equal(normalizeSettings({ locale: "zh-TW" }).locale, "zh-TW");
+  assert.equal(normalizeSettings({ locale: "ar" }).locale, "ar");
   assert.equal(normalizeSettings({ locale: "xx-YY" }).locale, AUTO_LOCALE);
 });
 
@@ -55,10 +75,9 @@ test("执行结果与额度摘要支持按目标语种动态切换，且兼容�
   };
   assert.equal(formatResultMessage(result, "zh-CN"), "星驰API 登录已失效，请重新登录后补签。");
   assert.equal(formatResultMessage(result, "en"), "Xingchi API session expired. Sign in again to catch up.");
-  assert.match(formatResultMessage(result, "ja"), /Xingchi API/);
-  assert.match(formatResultMessage(result, "de"), /Xingchi API/);
-  assert.match(formatResultMessage(result, "pt-BR"), /Xingchi API/);
-  assert.match(formatResultMessage(result, "hi"), /Xingchi API/);
+  for (const lang of LANGUAGES) {
+    assert.ok(formatResultMessage(result, lang.id).includes(localizeSiteName("xingchi", lang.id)), `${lang.id}: missing site name`);
+  }
 
   const wrongCred = {
     siteId: "agentrouter",
@@ -67,8 +86,9 @@ test("执行结果与额度摘要支持按目标语种动态切换，且兼容�
     messageParams: { siteId: "agentrouter" },
     serverMessage: "Wrong password"
   };
-  assert.match(formatResultMessage(wrongCred, "en"), /^Wrong password\./);
-  assert.match(formatResultMessage(wrongCred, "de"), /^Wrong password\./);
+  for (const lang of LANGUAGES) {
+    assert.match(formatResultMessage(wrongCred, lang.id), /^Wrong password/, `${lang.id}: wrongCredentialsWithReason should start with reason`);
+  }
 
   const legacy = { status: "failure", message: "Custom legacy message" };
   assert.equal(formatResultMessage(legacy, "ja"), "Custom legacy message");

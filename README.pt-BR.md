@@ -1,17 +1,17 @@
 # AnyRouter e Check-in Automático Multissites
 
-[简体中文](README.md) · [English](README.en.md) · [हिन्दी](README.hi.md) · **Português (Brasil)** · [日本語](README.ja.md) · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · **Português (Brasil)** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://panxunying.github.io/ai-coding-welfare/pt-BR/"><img src="https://img.shields.io/badge/Diret%C3%B3rio-AI%20Coding%20Cr%C3%A9ditos%20Gr%C3%A1tis-22d3ee?style=flat-square" alt="Diretório de créditos gratuitos para AI Coding"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.pt-BR.md"><img src="https://img.shields.io/badge/Reposit%C3%B3rio%20Principal-ai--coding--welfare-7c5cff?style=flat-square" alt="Repositório ai-coding-welfare"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20e%20Atualiza%C3%A7%C3%B5es-fb7299?style=flat-square" alt="Canal Bilibili"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="Última versão"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Última versão"></a>
 </p>
 
 Extensão de código aberto para Chrome / Edge (Manifest V3), desenvolvida como ferramenta complementar de check-in automático para o [**Diretório de créditos gratuitos para AI Coding**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.pt-BR.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/pt-BR/) · [Mirror direto](https://ai.6659993.xyz/pt-BR/)).
 
-Reutiliza suas sessões já conectadas no navegador para fazer o check-in diário automático e conferir o crédito recebido em **9 sites suportados**, com suporte completo a **6 idiomas** alinhado ao site principal (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
+Reutiliza suas sessões já conectadas no navegador para fazer o check-in diário automático e conferir o crédito recebido em **9 sites suportados**, com suporte completo a **16 idiomas** alinhado ao site principal (简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia):
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, reinicia às `00:00` horário de Pequim / UTC+8 · [Guia de cadastro e configuração](https://panxunying.github.io/ai-coding-welfare/pt-BR/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, reinicia às `00:00` UTC+8 · [Guia de cadastro e configuração](https://panxunying.github.io/ai-coding-welfare/pt-BR/sites/omniai/))
@@ -35,7 +35,7 @@ Reutiliza suas sessões já conectadas no navegador para fazer o check-in diári
 
 Alinhado ao escopo de idiomas do `ai-coding-welfare` (veja detalhes e regras de validação em [I18N.md](I18N.md)):
 
-- **Nome e descrição da extensão (`_locales`)**: seguem automaticamente o idioma do Chrome / Edge em `zh_CN`, `en`, `hi`, `pt_BR`, `ja` e `de` (outros idiomas usam `en` como padrão).
+- **Nome e descrição da extensão (`_locales`)**: seguem automaticamente o idioma do Chrome / Edge em `zh_CN`, `zh_TW`, `en`, `es`, `pt_BR`, `de`, `fr`, `ja`, `ko`, `hi`, `ar`, `ru`, `uk`, `tr`, `th` e `id` (outros idiomas usam `en` como padrão).
 - **Interface do pop-up e dica da barra**: seguem o idioma do navegador por padrão e contam com o seletor `🌐` no topo do pop-up para trocar de idioma instantaneamente, sem recarregar a extensão.
 - **Observação**: interfaces dos provedores de origem e algumas mensagens de erro retornadas diretamente pelos servidores podem continuar em chinês.
 

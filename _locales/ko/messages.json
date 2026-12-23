@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter & 멀티 사이트 자동 출석"
+  },
+  "extDescription": {
+    "message": "로그인된 브라우저 세션을 활용해 AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO(Telegram 봇), APIFuli, Jarvis의 매일 자동 출석, 시작 시 보완 출석 및 크레딧 검증을 수행합니다."
+  },
+  "actionTitle": {
+    "message": "AnyRouter & 멀티 사이트 자동 출석"
+  }
+}

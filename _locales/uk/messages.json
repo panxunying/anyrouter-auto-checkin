@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter та мультисайтовий авточек-ін"
+  },
+  "extDescription": {
+    "message": "Використовує ваші активні сесії браузера для щоденного авточек-іну, надолуження після запуску та перевірки квоти на AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (Telegram-бот), APIFuli та Jarvis."
+  },
+  "actionTitle": {
+    "message": "AnyRouter та мультисайтовий авточек-ін"
+  }
+}

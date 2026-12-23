@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AnyRouter & Check-in Otomatis Multi-Situs"
+  },
+  "extDescription": {
+    "message": "Memanfaatkan sesi browser Anda yang sudah masuk untuk check-in harian terjadwal, susulan saat startup, dan verifikasi kuota di AnyRouter, OmniAi, Xingchi API, ChatflowsAI, AgentRouter, QingXiang AI, KEY RUO (bot Telegram), APIFuli, dan Jarvis."
+  },
+  "actionTitle": {
+    "message": "AnyRouter & Check-in Otomatis Multi-Situs"
+  }
+}

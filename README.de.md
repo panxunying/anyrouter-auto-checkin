@@ -1,17 +1,17 @@
 # AnyRouter & Multi-Site Auto-Check-in
 
-[简体中文](README.md) · [English](README.en.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · **Deutsch**
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Deutsch** · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://panxunying.github.io/ai-coding-welfare/de/"><img src="https://img.shields.io/badge/Verzeichnis-AI%20Coding%20Guthaben-22d3ee?style=flat-square" alt="Kostenlose API-Guthaben für AI Coding"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.de.md"><img src="https://img.shields.io/badge/Haupt--Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare Repository"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili-Kanal"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="Aktuelles Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Aktuelles Release"></a>
 </p>
 
 Eine Open-Source-Erweiterung für Chrome / Edge (Manifest V3) als Begleitwerkzeug für das Verzeichnis [**Kostenlose API-Guthaben für AI Coding**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.de.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/de/) · [Direkt-Mirror](https://ai.6659993.xyz/de/)).
 
-Sie nutzt deine bestehenden Browser-Sitzungen, um den täglichen Check-in und die Guthabenprüfung auf **9 unterstützten Seiten** zu automatisieren — vollständig lokalisiert in **6 Sprachen**, identisch zur Hauptseite (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
+Sie nutzt deine bestehenden Browser-Sitzungen, um den täglichen Check-in und die Guthabenprüfung auf **9 unterstützten Seiten** zu automatisieren — vollständig lokalisiert in **16 Sprachen**, identisch zur Hauptseite (简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia):
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, Reset täglich `00:00` Pekinger Zeit / UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, Reset `00:00` UTC+8 · [Registrierungs- & Einrichtungsleitfaden](https://panxunying.github.io/ai-coding-welfare/de/sites/omniai/))
@@ -35,7 +35,7 @@ Sie nutzt deine bestehenden Browser-Sitzungen, um den täglichen Check-in und di
 
 Entspricht exakt dem Sprachumfang von `ai-coding-welfare` (siehe [I18N.md](I18N.md) für Auswahlkriterien und Prüfregeln):
 
-- **Erweiterungsname & Beschreibung (`_locales`)**: folgen automatisch der Chrome-/Edge-Oberflächensprache für `zh_CN`, `en`, `hi`, `pt_BR`, `ja` und `de` (andere Browsersprachen fallen auf `en` zurück).
+- **Erweiterungsname & Beschreibung (`_locales`)**: folgen automatisch der Chrome-/Edge-Oberflächensprache für `zh_CN`, `zh_TW`, `en`, `es`, `pt_BR`, `de`, `fr`, `ja`, `ko`, `hi`, `ar`, `ru`, `uk`, `tr`, `th` und `id` (andere Browsersprachen fallen auf `en` zurück).
 - **Popup-UI & Symbolleisten-Tooltip**: folgen standardmäßig der Browsersprache und bieten oben im Popup einen `🌐`-Sprachwähler für sofortigen Wechsel ohne Neuladen.
 - **Hinweis**: Die Benutzeroberflächen einiger Anbieter sowie direkt vom Server gelieferte Fehlermeldungen können weiterhin auf Chinesisch erscheinen.
 

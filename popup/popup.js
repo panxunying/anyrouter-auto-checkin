@@ -27,6 +27,7 @@ function applyStaticLocale(locale, browserLocale) {
   if (appliedStaticKey === staticKey) return;
   appliedStaticKey = staticKey;
   document.documentElement.lang = locale;
+  document.documentElement.dir = getLanguageMeta(locale).dir || "ltr";
   document.title = t("ui.pageTitle", {}, locale);
 
   for (const el of document.querySelectorAll("[data-i18n]")) {

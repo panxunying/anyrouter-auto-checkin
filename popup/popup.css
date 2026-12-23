@@ -13,7 +13,7 @@
   --warning: #985119;
   --warning-soft: #fff7ed;
   --error: #b23939;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic UI", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "PingFang TC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic UI", "Apple SD Gothic Neo", "Noto Sans KR", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", "Geeza Pro", "Noto Sans Arabic", "Thonburi", "Noto Sans Thai", sans-serif;
   font-size: 13px;
 }
 * { box-sizing: border-box; }
@@ -235,4 +235,17 @@ footer p { color: var(--muted); font-size: 10px; line-height: 1.7; }
 [hidden] { display: none !important; }
 @media (max-width: 392px) { body { width: 100vw; } }
 @media (max-width: 350px) { .header-top { flex-wrap: wrap; } }
+[dir="rtl"] .site-card { text-align: right; }
+[dir="rtl"] .site-name { direction: ltr; text-align: right; }
+[dir="rtl"] .site-tag { margin-left: 0; margin-right: auto; }
+[dir="rtl"] dd { text-align: left; }
+[dir="rtl"] .quota-comparison dd { text-align: right; }
+[dir="rtl"] .ledger-table th, [dir="rtl"] .ledger-table td { text-align: left; }
+[dir="rtl"] .ledger-table th:first-child { text-align: right; padding-left: 4px; padding-right: 8px; }
+[dir="rtl"] .site-toggle input { right: auto; left: 0; }
+[dir="rtl"] .mini-track::after { left: auto; right: 2px; }
+[dir="rtl"] .site-toggle input:checked + .mini-track::after { transform: translateX(-12px); }
+[dir="rtl"] .switch-track::after { left: auto; right: 2px; }
+[dir="rtl"] .switch input:checked + .switch-track::after { transform: translateX(-16px); }
+[dir="rtl"] .time-row label .tz-note { margin-left: 0; margin-right: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }

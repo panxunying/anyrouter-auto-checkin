@@ -1,17 +1,17 @@
 # AnyRouter & 多站自动签到
 
-**简体中文** · [English](README.en.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/%E7%A6%8F%E5%88%A9%E7%AB%99-%E5%9B%BD%E5%86%85%E7%9B%B4%E8%BF%9E%E9%95%9C%E5%83%8F-22d3ee?style=flat-square" alt="福利站国内直连镜像"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare"><img src="https://img.shields.io/badge/%E9%85%8D%E5%A5%97%E5%AF%BC%E8%88%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="AI Coding 福利站导航"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/B%E7%AB%99-%E6%BC%94%E7%A4%BA%E4%B8%8E%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="B站主页"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Latest Release"></a>
 </p>
 
 Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](https://github.com/panxunying/ai-coding-welfare)（[国内免梯子直连镜像](https://ai.6659993.xyz/) · [GitHub Pages 主站](https://panxunying.github.io/ai-coding-welfare/)）的配套开源自动签到工具。
 
-在浏览器内沿用已登录会话，每日自动完成以下 **9 个站点** 的签到与额度到账核对，并支持与主站一致的 **6 种语言**（简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch）：
+在浏览器内沿用已登录会话，每日自动完成以下 **9 个站点** 的签到与额度到账核对，并支持与主站一致的 **16 种语言**（简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia）：
 
 1. **AnyRouter**（`https://anyrouter.top/profile`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/anyrouter/)）
 2. **OmniAi**（`https://sub.omniai.cc/custom/daily-checkin`，北京时间 `00:00` 重置 · [注册与配置指南](https://ai.6659993.xyz/sites/omniai/)）
@@ -35,7 +35,7 @@ Chrome / Edge 扩展（Manifest V3），为 [**AI Coding 福利站导航**](http
 
 与主站 `ai-coding-welfare` 保持一致（详见 [I18N.md](I18N.md)）：
 
-- **扩展名称与简介（Manifest `_locales`）**：自动跟随 Chrome / Edge 浏览器界面语言，支持 `zh_CN`、`en`、`hi`、`pt_BR`、`ja`、`de`（其他浏览器语言默认回退为英文）。
+- **扩展名称与简介（Manifest `_locales`）**：自动跟随 Chrome / Edge 浏览器界面语言，支持 `zh_CN`、`zh_TW`、`en`、`es`、`pt_BR`、`de`、`fr`、`ja`、`ko`、`hi`、`ar`、`ru`、`uk`、`tr`、`th`、`id`（其他浏览器语言默认回退为英文）。
 - **弹窗界面与徽章提示**：默认跟随浏览器语言，也可在扩展弹窗顶部的 `🌐` 语言选择器中随时手动切换并即时生效，无需重新加载扩展。
 
 ## 下载与安装

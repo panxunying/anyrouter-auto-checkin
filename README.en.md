@@ -1,17 +1,17 @@
 # AnyRouter & Multi-Site Auto Check-in
 
-[简体中文](README.md) · **English** · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://panxunying.github.io/ai-coding-welfare/en/"><img src="https://img.shields.io/badge/Directory-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="AI Coding Free Credits Directory"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.en.md"><img src="https://img.shields.io/badge/Companion%20Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare repository"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili Channel"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="Latest Release"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Latest Release"></a>
 </p>
 
 A Chrome / Edge browser extension (Manifest V3) built as the open-source companion auto-check-in tool for the [**AI Coding Free Credits Directory**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.en.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/en/) · [Direct Mirror](https://ai.6659993.xyz/en/)).
 
-It reuses your signed-in browser sessions to automatically perform daily check-ins and verify quota increases across **9 supported sites**, with full **6-language localization** matching the main directory (简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch):
+It reuses your signed-in browser sessions to automatically perform daily check-ins and verify quota increases across **9 supported sites**, with full **16-language localization** matching the main directory (简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia):
 
 1. **AnyRouter** (`https://anyrouter.top/profile`, resets at `00:00` Beijing Time / UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/anyrouter/))
 2. **OmniAi** (`https://sub.omniai.cc/custom/daily-checkin`, resets at `00:00` UTC+8 · [Signup & setup guide](https://panxunying.github.io/ai-coding-welfare/en/sites/omniai/))
@@ -35,7 +35,7 @@ It reuses your signed-in browser sessions to automatically perform daily check-i
 
 Matches the localization scope of `ai-coding-welfare` (see [I18N.md](I18N.md) for rationale and validation rules):
 
-- **Extension metadata (`_locales`)**: Automatically follows your Chrome / Edge UI language across `zh_CN`, `en`, `hi`, `pt_BR`, `ja`, and `de` (other browser languages default to `en`).
+- **Extension metadata (`_locales`)**: Automatically follows your Chrome / Edge UI language across `zh_CN`, `zh_TW`, `en`, `es`, `pt_BR`, `de`, `fr`, `ja`, `ko`, `hi`, `ar`, `ru`, `uk`, `tr`, `th`, and `id` (other browser languages default to `en`).
 - **Popup UI & toolbar tooltip**: Defaults to your browser UI language, and includes a live `🌐` language switcher right in the popup header so you can switch languages instantly without reloading the extension.
 - **Note**: Upstream website interfaces and raw error messages returned directly by upstream servers may remain in Chinese.
 

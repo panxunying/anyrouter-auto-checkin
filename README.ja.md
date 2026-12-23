@@ -1,17 +1,17 @@
 # AnyRouter & 複数サイト自動チェックイン
 
-[简体中文](README.md) · [English](README.en.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · **日本語** · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **日本語** · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
   <a href="https://panxunying.github.io/ai-coding-welfare/ja/"><img src="https://img.shields.io/badge/%E3%83%8A%E3%83%93-AI%20Coding%20%E7%84%A1%E6%96%99%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88-22d3ee?style=flat-square" alt="AI Coding 無料クレジット・ナビ"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md"><img src="https://img.shields.io/badge/%E6%9C%AC%E4%BD%93%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare リポジトリ"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-%E3%83%87%E3%83%A2%E3%81%A8%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="Bilibili チャンネル"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.6.0-brightgreen?style=flat-square" alt="最新リリース"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="最新リリース"></a>
 </p>
 
 [**AI Coding 無料クレジット・ナビ**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md)（[GitHub Pages](https://panxunying.github.io/ai-coding-welfare/ja/) · [ダイレクトミラー](https://ai.6659993.xyz/ja/)）向けのオープンソース Chrome / Edge 拡張機能（Manifest V3）です。
 
-ブラウザのログイン状態をそのまま活用し、下記 **9 サイト** の毎日自動チェックインと残高反映の確認を行います。本体サイトと同じ **6 言語**（简体中文 / English / हिन्दी / Português (Brasil) / 日本語 / Deutsch）に対応しています：
+ブラウザのログイン状態をそのまま活用し、下記 **9 サイト** の毎日自動チェックインと残高反映の確認を行います。本体サイトと同じ **16 言語**（简体中文 / 繁體中文 / English / Español / Português (Brasil) / Deutsch / Français / 日本語 / 한국어 / हिन्दी / العربية / Русский / Українська / Türkçe / ภาษาไทย / Bahasa Indonesia）に対応しています：
 
 1. **AnyRouter**（`https://anyrouter.top/profile`、北京時間 UTC+8 `00:00` リセット · [登録・設定ガイド](https://panxunying.github.io/ai-coding-welfare/ja/sites/anyrouter/)）
 2. **OmniAi**（`https://sub.omniai.cc/custom/daily-checkin`、UTC+8 `00:00` リセット · [登録・設定ガイド](https://panxunying.github.io/ai-coding-welfare/ja/sites/omniai/)）
@@ -33,9 +33,9 @@
 
 ## 多言語対応
 
-本体サイト `ai-coding-welfare` と同一の 6 言語に対応しています（方針と検証ルールは [I18N.md](I18N.md) を参照）：
+本体サイト `ai-coding-welfare` と同一の 16 言語に対応しています（方針と検証ルールは [I18N.md](I18N.md) を参照）：
 
-- **拡張機能名・説明文（`_locales`）**：Chrome / Edge の表示言語に合わせて `zh_CN`、`en`、`hi`、`pt_BR`、`ja`、`de` に自動対応します（その他の言語では `en` が既定となります）。
+- **拡張機能名・説明文（`_locales`）**：Chrome / Edge の表示言語に合わせて `zh_CN`、`zh_TW`、`en`、`es`、`pt_BR`、`de`、`fr`、`ja`、`ko`、`hi`、`ar`、`ru`、`uk`、`tr`、`th`、`id` に自動対応します（その他の言語では `en` が既定となります）。
 - **ポップアップ UI・バッジツールチップ**：既定ではブラウザ言語に従い、ポップアップ上部の `🌐` 言語切替メニューから再読み込み不要で即座に切り替えられます。
 - **補足**：各提供元サイトの画面や、サーバーから直接返される一部エラー文言は中国語のまま表示される場合があります。
 

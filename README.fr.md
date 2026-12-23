@@ -3,10 +3,11 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · **Français** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
+  <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/Tokenhub%20FREE-Forum-ff9900?style=flat-square" alt="Forum Tokenhub FREE"></a>
   <a href="https://panxunying.github.io/ai-coding-welfare/fr/"><img src="https://img.shields.io/badge/R%C3%A9pertoire-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="Répertoire de crédits gratuits pour AI Coding"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.fr.md"><img src="https://img.shields.io/badge/D%C3%A9p%C3%B4t%20Principal-ai--coding--welfare-7c5cff?style=flat-square" alt="Dépôt ai-coding-welfare"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-D%C3%A9mos%20%26%20Actus-fb7299?style=flat-square" alt="Chaîne Bilibili"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="Dernière version"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.1-brightgreen?style=flat-square" alt="Dernière version"></a>
 </p>
 
 Extension navigateur open source pour Chrome / Edge (Manifest V3), conçue comme outil compagnon de check-in automatique pour le [**Répertoire de crédits gratuits pour AI Coding**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.fr.md) ([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/fr/) · [Miroir direct](https://ai.6659993.xyz/fr/)).
@@ -26,6 +27,7 @@ Elle réutilise vos sessions navigateur déjà connectées pour effectuer automa
 > [!TIP]
 > **🔗 Liens utiles**
 > - 🌐 **Répertoire de crédits gratuits pour AI Coding (GitHub Pages)** : <https://panxunying.github.io/ai-coding-welfare/fr/>
+> - 💬 **Forum Tokenhub FREE** : <https://ai.6659993.xyz/> (Avis et discussions)
 > - ⚡ **Miroir direct (accès rapide en Chine continentale)** : <https://ai.6659993.xyz/fr/> (actualise automatiquement plus de 15 fournisseurs toutes les 6 heures)
 > - ⭐ **Dépôt du répertoire principal** : <https://github.com/panxunying/ai-coding-welfare/blob/main/README.fr.md>
 > - 📺 **Chaîne Bilibili et vidéo de démonstration (en chinois)** : [Chaîne](https://space.bilibili.com/430355212) · [Présentation du répertoire (`BV152kZzLEPM`)](https://www.bilibili.com/video/BV152kZzLEPM/)

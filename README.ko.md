@@ -3,10 +3,11 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
+  <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/Tokenhub%20FREE-%ED%8F%AC%EB%9F%BC-ff9900?style=flat-square" alt="Tokenhub FREE 포럼"></a>
   <a href="https://panxunying.github.io/ai-coding-welfare/ko/"><img src="https://img.shields.io/badge/Directory-AI%20Coding%20Free%20Credits-22d3ee?style=flat-square" alt="AI Coding 무료 크레딧 디렉터리"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.ko.md"><img src="https://img.shields.io/badge/Companion%20Repo-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare 저장소"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-Demos%20%26%20Updates-fb7299?style=flat-square" alt="Bilibili 채널"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="최신 릴리스"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.1-brightgreen?style=flat-square" alt="최신 릴리스"></a>
 </p>
 
 [**AI Coding 무료 크레딧 디렉터리**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.ko.md)([GitHub Pages](https://panxunying.github.io/ai-coding-welfare/ko/) · [직접 미러](https://ai.6659993.xyz/ko/))와 함께 사용하는 오픈소스 자동 출석 도구로 제작된 Chrome / Edge 브라우저 확장 프로그램(Manifest V3)입니다.
@@ -26,6 +27,7 @@
 > [!TIP]
 > **🔗 관련 링크**
 > - 🌐 **AI Coding 무료 크레딧 디렉터리 (GitHub Pages)**: <https://panxunying.github.io/ai-coding-welfare/ko/>
+> - 💬 **Tokenhub FREE 포럼**: <https://ai.6659993.xyz/> (리뷰 및 토론)
 > - ⚡ **직접 미러 (중국 본토 고속 접속)**: <https://ai.6659993.xyz/ko/> (6시간마다 15개 이상 제공업체 자동 갱신)
 > - ⭐ **메인 디렉터리 저장소**: <https://github.com/panxunying/ai-coding-welfare/blob/main/README.ko.md>
 > - 📺 **Bilibili 채널 및 데모 영상 (중국어)**: [채널](https://space.bilibili.com/430355212) · [디렉터리 개요 (`BV152kZzLEPM`)](https://www.bilibili.com/video/BV152kZzLEPM/)

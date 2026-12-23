@@ -3,10 +3,11 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **日本語** · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [ภาษาไทย](README.th.md) · [Bahasa Indonesia](README.id.md)
 
 <p>
+  <a href="https://ai.6659993.xyz/"><img src="https://img.shields.io/badge/Tokenhub%20FREE-%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0-ff9900?style=flat-square" alt="Tokenhub FREE フォーラム"></a>
   <a href="https://panxunying.github.io/ai-coding-welfare/ja/"><img src="https://img.shields.io/badge/%E3%83%8A%E3%83%93-AI%20Coding%20%E7%84%A1%E6%96%99%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88-22d3ee?style=flat-square" alt="AI Coding 無料クレジット・ナビ"></a>
   <a href="https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md"><img src="https://img.shields.io/badge/%E6%9C%AC%E4%BD%93%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA-ai--coding--welfare-7c5cff?style=flat-square" alt="ai-coding-welfare リポジトリ"></a>
   <a href="https://space.bilibili.com/430355212"><img src="https://img.shields.io/badge/Bilibili-%E3%83%87%E3%83%A2%E3%81%A8%E6%9B%B4%E6%96%B0-fb7299?style=flat-square" alt="Bilibili チャンネル"></a>
-  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.0-brightgreen?style=flat-square" alt="最新リリース"></a>
+  <a href="https://github.com/panxunying/anyrouter-auto-checkin/releases/latest"><img src="https://img.shields.io/badge/Release-v2.7.1-brightgreen?style=flat-square" alt="最新リリース"></a>
 </p>
 
 [**AI Coding 無料クレジット・ナビ**](https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md)（[GitHub Pages](https://panxunying.github.io/ai-coding-welfare/ja/) · [ダイレクトミラー](https://ai.6659993.xyz/ja/)）向けのオープンソース Chrome / Edge 拡張機能（Manifest V3）です。
@@ -26,6 +27,7 @@
 > [!TIP]
 > **🔗 関連リンク**
 > - 🌐 **AI Coding 無料クレジット・ナビ（GitHub Pages）**：<https://panxunying.github.io/ai-coding-welfare/ja/>
+> - 💬 **Tokenhub FREE フォーラム**：<https://ai.6659993.xyz/>（レビュー・掲示板）
 > - ⚡ **ダイレクトミラー**：<https://ai.6659993.xyz/ja/>（15 以上のサービス稼働状況を 6 時間ごとに自動更新）
 > - ⭐ **本体ナビリポジトリ**：<https://github.com/panxunying/ai-coding-welfare/blob/main/README.ja.md>
 > - 📺 **Bilibili チャンネル・紹介動画（中国語）**：[チャンネル](https://space.bilibili.com/430355212) · [ライブランキング紹介 (`BV152kZzLEPM`)](https://www.bilibili.com/video/BV152kZzLEPM/)
